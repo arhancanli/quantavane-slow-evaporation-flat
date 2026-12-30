@@ -57,5 +57,8 @@ print('time for the fall of the mass from M to theta M: %.0f (1 - theta^3) M^3' 
 ratio = 4*np.pi*C/LH
 print('coefficient c = %.4e;  T(D,D) / T(n,n) = %.1f (M/r)^2 to leading order far out' % (C, ratio))
 for R in (25., 100.): print('   infalling part of the energy flux at r = %3.0f M: %.2f percent of the outgoing one' % (R, 100*(1 - 2/R)**2*ratio/4/R**2))
+om, w = grid(12); l = np.arange(5.); A, B = scatter(l*(l + 1), om); g = ((2*l + 1)[:, None]/np.abs(A)**2*om/np.expm1(8*np.pi*om)*w).sum(0); kap = float((g*om).sum()/g.sum())
+print('mean energy of a quantum, weighted with the energy: %.3f/mu. Rough estimate for independent quanta, no proof: the spread of the mass is' % kap)
+print('   sqrt(kappa ((M/mu)^4 - 1))/2, about %.2f (M/mu)^2 for mu much smaller than M; it is equal to mu at mu = %.2f M^(2/3)' % (kap**.5/2, (kap**.5/2)**(1/3)))
 print('RESULT ALL CHECKS PASSED' if bad == 0 else 'RESULT %d CHECKS DID NOT PASS' % bad)
 sys.exit(1 if bad else 0)

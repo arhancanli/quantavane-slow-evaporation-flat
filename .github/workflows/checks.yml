@@ -10,7 +10,7 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     defaults:
       run:
         shell: bash -eo pipefail {0}
@@ -33,6 +33,9 @@ jobs:
       - name: Decay of waves and response to a change of the mass, with controls (floating point)
         run: |
           ./run_and_check.sh python3 waves.py
+      - name: Weighted integral on light cones over several halvings of the mass, with controls (floating point)
+        run: |
+          ./run_and_check.sh python3 balance.py
       - name: Numbers for models of stars, with controls (floating point)
         run: |
           ./run_and_check.sh python3 stars.py

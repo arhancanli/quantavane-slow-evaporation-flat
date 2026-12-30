@@ -59,6 +59,9 @@ def red(e):
     return e
 ok('transport of x psi_x', red(Lh(x*ch)) - (-(x/2)*(1 - 4*m*x)*x*ch + x*(L + 2*m*x)*q/2))
 ok('transport of x^2 psi_xx', red(Lh(x**2*c2)) - (-x*(1 - 4*m*x)*x**2*c2 + x*(L - 2 + 14*m*x)*(x*ch)/2 + m*x**2*q))
+c3 = D(q, x, 3)
+t3 = lambda k: red(Lh(x**3*c3)) - (-(3*x/2)*(1 - 4*m*x)*x**3*c3 + x*(L - 6 + k*m*x)*(x**2*c2)/2 + 8*m*x**2*(x*ch))
+ok('transport of x^3 psi_xxx: damping (3x/2)(1 - 4mx), sources of lower order', t3(38)); ok('the same with 36 for 38', t3(36), False)
 print('--- response to a change of the mass')
 m1, m2 = sp.Function('m1')(u), sp.Function('m2')(u); q1 = sp.Function('q1')(u, x); zz = q1 - q
 e_ = lambda Q, mm: 2*D(Q, u, x) + D((1 - 2*mm*x)*x**2*D(Q, x), x) - (L + 2*mm*x)*Q
@@ -84,6 +87,10 @@ def einstein(g, Y):
 mu = sp.Function('mu')(s, r); xt = sp.Function('xi')(s, r); ft = 1 - 2*mu/r
 Gt, gi = einstein(sp.Matrix([[-ft, xt, 0, 0], [xt, (1 - xt**2)/ft, 0, 0], [0, 0, r**2, 0], [0, 0, 0, sn]]), [s, r, th, pph])
 ok('G_sigma^rho = 2 d_sigma(mass)/rho^2, for every time-dependent slicing', sp.simplify(sum(Gt[0, e]*gi[e, 1] for e in N4) - 2*D(mu, s)/r**2))
+g_t = [sp.simplify(e_.subs(mu, sp.Function('mu')(s)).doit()) for e_ in (sum(Gt[0, e]*gi[e, 0] for e in N4), sum(Gt[0, e]*gi[e, 1] for e in N4), Gt[1, 1])]
+mt = sp.Function('mu')(s); et = (1 - xt**2)/(1 - 2*mt/r); rr = (2*et*D(xt, s) - xt*D(et, s))/r       # slices that move with the mass: xi and eta are functions of r/mu
+ok('mass mu(t), any slices: G_t^t = 0', g_t[0]); ok('G_t^r = 2 mu\'/r^2', g_t[1] - 2*D(mt, s)/r**2); ok('G_rr = (2 eta d_t xi - xi d_t eta)/r', sp.simplify(g_t[2] - rr))
+ok('G_rr with eta d_t xi in place of 2 eta d_t xi', sp.simplify(g_t[2] - (et*D(xt, s) - xt*D(et, s))/r), False)
 Gv = einstein(sp.Matrix([[-f, -1, 0, 0], [-1, 0, 0, 0], [0, 0, r**2, 0], [0, 0, 0, sn]]), [u, r, th, pph])[0].applyfunc(sp.simplify)
 ok('Vaidya: G_uu = -2 m\'/r^2', Gv[0, 0] + 2*D(m, u)/r**2); ok('Vaidya: the other components', sum(Gv[i, j]**2 for i in N4 for j in N4 if (i, j) != (0, 0)))
 mh = sp.Function('mh')(r); Bh = sp.Function('B')(r); Fh = 1 - 2*mh/r

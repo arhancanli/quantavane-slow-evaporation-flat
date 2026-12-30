@@ -1,0 +1,32 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh requires exactly one RESULT line in the whole output of a program, the line "RESULT ALL CHECKS PASSED",
+# and stops if the program ends with an error or if the word FAILED occurs.
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.5.4 sympy==1.14.0
+      - name: Exact identities, with controls (computer algebra)
+        run: |
+          ./run_and_check.sh python3 identities.py
+      - name: Luminosity and the static part far from the hole, with controls (floating point)
+        run: |
+          ./run_and_check.sh python3 flux.py
+      - name: Decay of waves and response to a change of the mass, with controls (floating point)
+        run: |
+          ./run_and_check.sh python3 waves.py

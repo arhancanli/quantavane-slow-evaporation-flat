@@ -1,4 +1,4 @@
-# Exact checks (computer algebra, sympy) of formulas in the paper "Slow evaporation of a black hole in asymptotically flat space".
+# Exact checks (computer algebra, sympy) of formulas in the paper "Slow evaporation of a black hole after a prescribed spherical collapse".
 # Controls are wrong statements; they must fail. The proofs in the paper are by hand and do not use this program. About one minute.
 import sys
 import sympy as sp

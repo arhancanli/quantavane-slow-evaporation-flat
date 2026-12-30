@@ -1,22 +1,22 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=2.4cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,url}
-\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\R}{\mathbb R}\newcommand{\eps}{\varepsilon}\newcommand{\om}{\omega}\newcommand{\vt}{\vartheta}\newcommand{\dl}{\delta}
 \newcommand{\ev}[1]{\langle #1\rangle}\newcommand{\supp}{\operatorname{supp}}\newcommand{\WF}{\operatorname{WF}}\newcommand{\sgn}{\operatorname{sgn}}
 \newcommand{\lH}{\lambda_{\mathrm H}}\newcommand{\gt}{\tilde g}\newcommand{\gh}{\hat g}\newcommand{\Wh}{\hat W}\newcommand{\Wt}{\widetilde W}\newcommand{\Rr}{\mathcal R}
 \newcommand{\uh}{\hat u}\newcommand{\nh}{\hat\nabla}\newcommand{\cM}{\mathcal M}\newcommand{\EE}{\mathcal E}\newcommand{\Fl}{\mathrm{Fl}}\newcommand{\cT}{\mathcal T}
-\newcommand{\sy}[1]{\mathrm{sym},#1}\newcommand{\Ld}{\mathcal D}\newcommand{\sn}{\nabla\!\!\!\!/\,}
+\newcommand{\sy}[1]{\mathrm{sym},#1}\newcommand{\Ld}{\mathcal D}\newcommand{\sn}{\nabla\!\!\!\!/\,}\newcommand{\Rs}{\mathsf R_*}
 \numberwithin{equation}{section}
 \emergencystretch=1.8em\providecommand{\texorpdfstring}[2]{#1}
-\title{\vspace{-14mm}Slow evaporation of a black hole in asymptotically flat space:\\ approximate solutions of the semiclassical Einstein equation\\ up to null infinity}
+\title{\vspace{-14mm}Slow evaporation of a black hole after a prescribed spherical collapse:\\ approximate solutions of the semiclassical Einstein equation\\ up to null infinity}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.0, 30 December 2026}
+\date{Preprint, version 2.0, 30 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We consider the semiclassical Einstein equation without cosmological constant, with one free, massless, minimally coupled scalar quantum field, in spherical symmetry. For $0<\vt<1$ and large $M$ (Planck units) we construct a metric, regular from a little inside the hole to future null infinity and equal to an outgoing Vaidya metric for $r\ge40M$, whose Bondi mass $\mu$ falls from $M$ to $\vt M$ by $d\mu/du=-\lambda/\mu^2$, with Hawking's number $\lambda$. We prove: for every Hadamard state that is regular at future null infinity at the start, after a transient, the equation holds in all components up to $K(1+\ln M)M^{-6}(M/r)^2$ and, for $r\ge20M$, a static remainder $C_0M^{-4}(M/r)^4$ without energy flux. The source has size $M^{-4}(M/r)^2$. This is an approximate solution with a controlled error during a time of order $M^3$, not an exact one, and we do not show that an exact one is near it. The scheme is Massar's, and the metric is essentially that of Abdolrahimi, Page and Tzounis; what we add is the proof of an error bound. It rests on decay of waves faster than $t^{-2}$ in energy, uniform on slowly changing metrics. Without a condition at infinity the statement is false. That the state after a collapse satisfies it is not shown. The constants are not computed.
+We consider the semiclassical Einstein equation with one free, massless, minimally coupled scalar quantum field, in spherical symmetry, without cosmological constant. Prescribe, in units of its mass $M$, a smooth collapse: a static star without circular light rays, at rest before some time, falls inside $r=1.9M$. The field starts in the ground state of the star. We prove for large $M$ (Planck units): there is a metric that is this collapse until the hole has formed and afterwards, from $r=1.9\mu$ to null infinity, a hole whose Bondi mass $\mu$ falls to $\vt M$ ($0<\vt<1$ fixed) by $d\mu/du=-\lambda/\mu^2$, with Hawking's number $\lambda$. In this state, after a transient short compared with $M^3$, the equation holds in all components up to $K(1+\ln M)M^{-6}(M/r)^2$ and, for $r\ge20M$, a static remainder $C_0M^{-4}(M/r)^4$ without energy flux; the source has size $M^{-4}(M/r)^2$. The same holds for every Hadamard state that is regular at future null infinity on the first slice; without a condition there it is false. This is an approximate solution with a controlled error, not an exact one, and we do not show that an exact one is near it. The collapse is prescribed, not solved. Until the end of the transient the quantum terms are only bounded. The scheme is Massar's, and the metric outside the hole is essentially that of Abdolrahimi, Page and Tzounis; we add the proof of an error bound. The constants are not computed.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -27,46 +27,61 @@ G_{ab}+\alpha_1H^{(1)}_{ab}+\alpha_2H^{(2)}_{ab}=8\pi\,\ev{T_{ab}}_W .
 \end{equation}
 Here $W$ is a state of the field on the metric $g$, $H^{(1)},H^{(2)}$ are the tensors that come from the integrals of $R^2$ and $R_{ab}R^{ab}$, and $\hbar=c=G=1$. We take one free massless field with minimal coupling, $\Box_g\phi=0$, no cosmological constant, and spherical symmetry.
 
-\emph{The physical picture is known, and it is not ours.} Hawking \cite{Ha} found the radiation. Bardeen \cite{Bar} studied the light rays near a slowly shrinking hole and concluded that the horizon is stable and only slightly shifted. Massar \cite{Mas} gave the scheme that is made rigorous here: suppose that the stress tensor is close to the one without back-reaction, find that the metric then varies slowly, and solve the wave equation adiabatically on it. He treats the vacuum before a collapse and uses an outgoing Vaidya metric for $r$ larger than a few times $2\mu$; he derives Hawking's law for the mass (``it is proven'', in the words of his abstract), with relative corrections of the order of the luminosity, but gives no error bounds for the tensor. Abdolrahimi, Page and Tzounis \cite{APT} constructed the metric: outgoing Vaidya far away, with a static correction of first order in $1/\mu^2$ near the hole, for all radii outside and slightly inside, from an approximate stress tensor in Unruh's state. That the tensor of the evaporating hole ``can be well approximated by what it would be for a fixed Schwarzschild metric background'' is stated there without proof. Our metric is essentially theirs. What we add is a proof that such a metric satisfies (\ref{sce}) approximately, with an error bound that holds for a long time and at all radii.
+\emph{The physical picture is known, and it is not ours.} Hawking \cite{Ha} found the radiation, for a hole that forms by collapse, on a metric that does not react. Bardeen \cite{Bar} studied the light rays near a slowly shrinking hole and concluded that the horizon is stable and only slightly shifted. Massar \cite{Mas} gave the scheme that is made rigorous here: suppose that the stress tensor is close to the one without back-reaction, find that the metric then varies slowly, and solve the wave equation adiabatically on it. He treats the vacuum before a collapse and uses an outgoing Vaidya metric for $r$ larger than a few times $2\mu$; he derives Hawking's law for the mass (``it is proven'', in the words of his abstract), with relative corrections of the order of the luminosity, but gives no error bounds for the tensor. Abdolrahimi, Page and Tzounis \cite{APT} constructed the metric: outgoing Vaidya far away, with a static correction of first order in $1/\mu^2$ near the hole, for all radii outside and slightly inside, from an approximate stress tensor in Unruh's state. That the tensor of the evaporating hole ``can be well approximated by what it would be for a fixed Schwarzschild metric background'' is stated there without proof. After the formation of the hole our metric is essentially theirs. What we add is a proof that such a metric satisfies (\ref{sce}) approximately, with an error bound that holds for a long time and at all radii, for the vacuum before a prescribed collapse and for a large class of other states.
 
 \subsection{The result}
-\noindent\textbf{Main theorem in one sentence.} \emph{Let $0<\vt<1$; for all large $M$ there is a spherically symmetric metric, regular from $r=1.9\,\mu$ to future null infinity and equal to an outgoing Vaidya metric for $r\ge40M$, whose Bondi mass $\mu(u)$ falls from $M$ to $\vt M$ exactly by}
-\begin{equation}\label{rate}
-\frac{d\mu}{du}=-\frac{\lH}{\mu^2},
-\end{equation}
-\emph{such that for every Hadamard state of the field that is regular at future null infinity on the first slice (condition \textup{(S)} of Section~\ref{sec:states}; such states exist), after a transient, of length $M^{2+\dl}$ for any $\dl>0$ if the size of the state in \textup{(S)} is bounded, all components of (\ref{sce}) hold up to}
-\begin{equation}\label{err}
-K\,\frac{1+\ln M}{M^6}\,\frac{M^2}{r^2}\ +\ \frac{C_0}{M^4}\,\frac{M^4}{r^4}\ [\text{only for }r\ge20M],\qquad\text{\emph{while the source has the size} }\ \frac1{M^4}\,\frac{M^2}{r^2} .
-\end{equation}
-\emph{The second term is the size of a static tensor that carries no energy flux.}
+\emph{What is assumed.} A collapse is prescribed. In units of its mass $M$ it is a fixed smooth spherically symmetric metric $\gamma$ with a regular centre and with a constant mass outside. Before some time it is a static star without circular light rays; a bounded time later all matter is inside $r=1.9M$ (a \emph{collapse metric}, Section~\ref{sec:collst}). In between nothing is assumed, neither an equation for the matter nor an energy condition. Before the collapse the field is in the \emph{ground state} of the star: there are no particles, and nothing comes in from past null infinity at any time. Let $M\sigma$ be the time along slices that reach future null infinity, with $\sigma=0$ just after the formation of the hole, and let $\sigma_*$ be the value at which the mass is $\vt M$.
 
 \medskip
-The precise statement is Theorem~\ref{main}. Here $\lH$ is Hawking's luminosity of a Schwarzschild hole of mass $1$ for this field, given by (\ref{flux}); numerically $\lH=7.44\cdot10^{-5}$. The fall takes the time $(1-\vt^3)M^3/(3\lH)\approx4480\,(1-\vt^3)M^3$. The main step is an adiabatic theorem (Theorem~\ref{adia}): the stress tensor follows the stationary state of the momentary metric, uniformly in time, in the radius up to null infinity, and in the angular momentum. On the way we prove that in Unruh's state all components of the tensor except the outgoing flux fall at least like $r^{-4}$ (Theorem~\ref{stat}).
+\noindent\textbf{Main theorem.} \emph{Let $0<\vt<1$, and let a collapse metric be given. For all large $M$ there is a spherically symmetric metric $g$ that is the prescribed collapse for $\sigma\le0$, and that for $\sigma\ge0$ is regular from $r=1.9\,\mu$ to future null infinity and equal to an outgoing Vaidya metric for $r\ge40M$. Its Bondi mass $\mu(u)$ is $M$ up to the formation of the hole and falls to $\vt M$, for $\sigma\ge1$ exactly by}
+\begin{equation}\label{rate}
+\frac{d\mu}{du}=-\frac{\lH}{\mu^2} .
+\end{equation}
+\emph{In the state that starts as the ground state of the star, all components of (\ref{sce}) satisfy, for $C\le\sigma\le\sigma_*$ and $r\ge1.9\,\mu$,}
+\begin{equation}\label{err}
+\bigl|\,G_{ab}+\alpha_iH^{(i)}_{ab}-8\pi\ev{T_{ab}}_W\bigr|\le K\,\frac{1+\ln M}{M^6}\,\frac{M^2}{r^2}+\frac{C_0}{M^4}\,\frac{M^4}{r^4}\,[r\ge20M]+C_\gamma\,\frac{\sigma^{-2+\dl}}{M^4}\,\frac{M^2}{r^2} ,
+\end{equation}
+\emph{while the source has the size $M^{-4}M^2/r^2$.}
+
+\medskip
+The precise statement is Theorem~\ref{coll}. No constant depends on $M$, only $C_\gamma$ depends on the collapse, and $0<\dl<\frac1{10}$ is fixed. The first term is smaller than the source by the factor $M^{-2}(1+\ln M)$. The second is the size of a static tensor that carries no energy flux. The third is a transient: if $M$ is large enough, now depending on the collapse, it is smaller than the first after the time $M^{2+\dl}$ (with another small $\dl$). This is short compared with the whole process, since the fall of the mass takes the time $(1-\vt^3)M^3/(3\lH)\approx4480\,(1-\vt^3)M^3$. Here $\lH$ is Hawking's luminosity of a Schwarzschild hole of mass $1$ for this field, given by (\ref{flux}); numerically $\lH=7.44\cdot10^{-5}$.
+
+\emph{Before and during the transient.} While the star is at rest and while it falls, the metric and its matter are prescribed, and $T^{\rm cl}=G[g]/8\pi$ by definition. All quantum terms together are then at most $C_\gamma M^{-4}(1+\ln M)$; where there is matter with a density of order $M^{-2}$, they are smaller than this density by the factor $C_\gamma M^{-2}(1+\ln M)$. In the transient they are at most $C_\gamma M^{-4}M^2/r^2$. This is as large as the source itself: the quantum terms are bounded, but it is not shown that the metric matches them. What does hold at all times is the balance of energy at infinity: up to each retarded time $u$ the field has carried away the energy $M-\mu(u)$, with an error of order $(1+\ln M)/M$ (Corollary~\ref{bal}).
+
+\emph{Other states.} The estimate comes from a theorem for general states. On the metric for $\sigma\ge0$ (\ref{err}) holds for every Hadamard state that is regular at future null infinity on the first slice (condition (S) of Section~\ref{sec:states}; such states exist), with $C(1+S(W))$ in place of $C_\gamma$, where $S(W)$ is the size of the state in (S) (Theorem~\ref{main}). We do not show that the state after a collapse satisfies (S); a formal calculation says that it does not, because of logarithms at infinity (Section~\ref{sec:after}). It satisfies the weaker condition (S$'$) of Section~\ref{sec:states} (Proposition~\ref{Sprime}), and a decomposition into decaying parts that gives (\ref{err}) as it stands (Proposition~\ref{SSS}).
+
+The main step is an adiabatic theorem (Theorem~\ref{adia}): the stress tensor follows the stationary state of the momentary metric, uniformly in time, in the radius up to null infinity, and in the angular momentum. On the way we prove that in Unruh's state all components of the tensor except the outgoing flux fall at least like $r^{-4}$ (Theorem~\ref{stat}), and that waves decay on every spherical star without circular light rays (Lemma~\ref{star}).
 
 \subsection{What the theorem does not say}\label{sec:not}
 \begin{itemize}\setlength{\itemsep}{1pt}
 \item It is about an \emph{approximate} solution. Equation (\ref{sce}) contains fourth derivatives of the metric and has runaway solutions; a small defect can grow. No exact solution near the metric is claimed, and no stability.
-\item \emph{A condition on the state at infinity is needed}, and the theorem is false without it. Condition (S) says that no steady radiation comes in from far away at later times (Section~\ref{sec:in}). For example, the Hartle--Hawking state on a Schwarzschild metric is a Hadamard state, and it has no net flux at all; it violates (S).
-\item \emph{A collapse is not treated.} We do not show that the state after a collapse satisfies (S) or the weaker condition (S$'$). Unruh's state satisfies (S$'$).
-\item The mass falls from $M$ to $\vt M$ with $\vt$ fixed. Nothing is said about the end. The constants depend on $\vt$ and, as obtained here, blow up for $\vt\to0$. They are not computed; $M_0$ is astronomically large. For no hole in nature do we show that it is large enough.
-\item The transient is not covered. For states whose size is bounded, or grows more slowly than $M^2$, it is short compared with $M^3$; our bound for it is longer than $M^2$.
+\item \emph{The collapse is prescribed, not solved.} The matter is whatever the prescribed metric requires. In Section~\ref{sec:ex} we give an example that satisfies the dominant energy condition; it is a ball of matter whose support is switched off by hand. No matter model with its own equation of motion is treated.
+\item \emph{Before the end of the transient the local equation is not shown.} The quantum terms are only bounded there, as described above.
+\item \emph{Collapses that are not covered:} stars with a circular light ray, that is all with $R\le3M$ and also larger ones with a very dense core; a star that begins to fall infinitely slowly in the infinite past; matter or pulses of light that come in from infinity; matter that radiates while it falls; thin shells and other matter with jumps, unless they are smoothed (Sections~\ref{sec:which} and \ref{sec:coll}).
+\item \emph{A condition on the state at infinity is needed}, and the theorem is false without it: no steady radiation may come in from far away at later times (Section~\ref{sec:in}). For example, the Hartle--Hawking state on a Schwarzschild metric is a Hadamard state, and it has no net flux at all; it violates (S) and (S$'$).
+\item The mass falls from $M$ to $\vt M$ with $\vt$ fixed. Nothing is said about the end, and nothing about the region $r<1.9\,\mu$ after the formation of the hole. The constants depend on $\vt$ and, as obtained here, blow up for $\vt\to0$.
+\item The constants are not computed; $M_0$ is astronomically large, and $C_\gamma$ contains high powers of the radius of the star and of the duration of the collapse in units of $M$. For no star and for no hole in nature do we show that it is large enough.
 \item The rate is forced (Proposition~\ref{forced}), but only among metrics of the form (\ref{slow}): one slowly changing mass and a static correction. This is not a statement about all solutions.
 \item There is one scalar field with minimal coupling. Gravitons are left out, although their effect has the same order. Light and rotation are not treated.
 \end{itemize}
 
 \subsection{What is quoted and not proved here}\label{sec:quoted}
-\emph{Theorems in print:} the existence of Hadamard states on globally hyperbolic spacetimes \cite{FNW}; their characterisation by wave front sets \cite{Ra}; locality and conservation of the renormalised stress tensor \cite{HW,Mo}; the vanishing of $H^{(1)}$, $H^{(2)}$ on metrics with $R_{ab}=0$. \emph{A formula in print:} the change of the renormalised stress tensor of a conformally coupled field under a conformal change of an arbitrary metric, due to Page \cite{Pa} and to Brown and Ottewill \cite{BO}; it is formula (\ref{conf}) and is used far from the hole. We did not see the original papers. The part with the Weyl tensor was compared with formula (3.34) of Mottola and Vaulin \cite{MV}, and the whole was tested against the trace anomaly and the conservation law (Section~\ref{sec:num}). \emph{Numerical:} the value of $\lH$; no proof uses it. The estimates for waves are proved here from the beginning; the methods are known (Section~\ref{sec:lit}).
+\emph{Theorems in print:} the existence of Hadamard states on globally hyperbolic spacetimes and the fact that the Hadamard form is preserved by the wave equation \cite{FNW}; their characterisation by wave front sets \cite{Ra}; the Hadamard form of the vacuum of the conformally coupled field on the Einstein cylinder, a static spacetime with compact space \cite{FNW}; locality and conservation of the renormalised stress tensor \cite{HW,Mo}; the vanishing of $H^{(1)}$, $H^{(2)}$ on metrics with $R_{ab}=0$; Birkhoff's theorem. \emph{A formula in print:} the change of the renormalised stress tensor of a conformally coupled field under a conformal change of an arbitrary metric, due to Page \cite{Pa} and to Brown and Ottewill \cite{BO}; it is formula (\ref{conf}) and is used far from the hole. We did not see the original papers. The part with the Weyl tensor was compared with formula (3.34) of Mottola and Vaulin \cite{MV}, and the whole was tested against the trace anomaly and the conservation law (Section~\ref{sec:num}). \emph{Numerical:} the value of $\lH$ and the numbers in Section~\ref{sec:which}; no proof uses them. The estimates for waves are proved here from the beginning, on the hole and on the star; the methods are known (Section~\ref{sec:lit}).
 
 \subsection{Further literature}\label{sec:lit}
-\emph{Back-reaction.} H\'aj\'i\v cek and Israel \cite{HI} and York \cite{Yo83} studied the geometry of a slowly evaporating hole, Balbinot \cite{Balb} the equations with back-reaction (by his abstract, ``a solution which reproduces Hawking's formula for the evaporation rate is shown to exist''), and York \cite{Yo85} the back-reaction in thermal equilibrium, where the metric is not asymptotically flat unless the system is enclosed. Hiscock \cite{His} models evaporating holes by Vaidya metrics, Huang \cite{Hu} gives approximate solutions for a hole with its radiation, and the review of Brout, Massar, Parentani and Spindel \cite{BMPS} contains the picture in detail. Del R\'io and Mara\~n\'on-Gonz\'alez \cite{RM} solve (\ref{sce}) to first order in $\hbar$ in closed form, for tensors that are found from the conservation law with a free function that stands for the state; in their solution the mass falls linearly in time. Matyjasek \cite{Mat} constructed the tensor in Unruh's state approximately from the conservation law. Lowe and Thorlacius \cite{LT,LT2} solve equations with the trace anomaly numerically; they find instabilities that come from the higher derivatives, which is one reason for the first item of Section~\ref{sec:not}. Barcel\'o, Liberati, Sonego and Visser \cite{BLSV} state a condition of adiabaticity under which a slowly changing geometry radiates like a black hole. Meda, Pinamonti, Roncallo and Zangh\`i \cite{MPRZ} derive the loss of mass of a dynamical hole from the trace anomaly and an averaged energy condition.
+\emph{Back-reaction.} H\'aj\'i\v cek and Israel \cite{HI} and York \cite{Yo83} studied the geometry of a slowly evaporating hole, Balbinot \cite{Balb} the equations with back-reaction (by his abstract, ``a solution which reproduces Hawking's formula for the evaporation rate is shown to exist''), and York \cite{Yo85} the back-reaction in thermal equilibrium, where the metric is not asymptotically flat unless the system is enclosed. Hiscock \cite{His} models evaporating holes by Vaidya metrics, Huang \cite{Hu} gives approximate solutions for a hole with its radiation, the review of Brout, Massar, Parentani and Spindel \cite{BMPS} contains the picture in detail, and del R\'io \cite{dR} reviews the problem of back-reaction. Del R\'io and Mara\~n\'on-Gonz\'alez \cite{RM} solve (\ref{sce}) to first order in $\hbar$ in closed form, for tensors that are found from the conservation law with a free function that stands for the state; in their solution the mass falls linearly in time. Matyjasek \cite{Mat} constructed the tensor in Unruh's state approximately from the conservation law. Lowe and Thorlacius \cite{LT,LT2} solve equations with the trace anomaly numerically; they find instabilities that come from the higher derivatives, which is one reason for the first item of Section~\ref{sec:not}. Barcel\'o, Liberati, Sonego and Visser \cite{BLSV} state a condition of adiabaticity under which a slowly changing geometry radiates like a black hole. Meda, Pinamonti, Roncallo and Zangh\`i \cite{MPRZ} derive the loss of mass of a dynamical hole from the trace anomaly and an averaged energy condition.
 
-\emph{The state at late times on a fixed metric.} Unruh \cite{Un} introduced his state; its Hadamard property on Schwarzschild spacetime is due to Dappiaggi, Moretti and Pinamonti \cite{DMP}, the behaviour of the tensor at large radii was discussed by Candelas \cite{Can}. The derivation of the late radiation from the short-distance form of the state at the horizon is due to Fredenhagen and Haag \cite{FH}; Section~\ref{sec:flux} follows their idea. Gralla, Mizuno and Salamat \cite{GMS} argue in this way that the full state outside a Schwarzschild hole approaches Unruh's state, for states that look like the vacuum at infinity and have decaying correlations. Siahmazgi, Anderson and Fabbri \cite{SAF} study the modes after the collapse of a thin shell, and Wilson \cite{Wi} finds that the tensor then approaches its value in Unruh's state like $t^{-3}$. Alves \cite{Al} compares fields on prescribed Vaidya metrics with a frozen Schwarzschild propagator on finite windows.
+\emph{Collapse on a fixed metric.} Hawking's paper \cite{Ha} is about a collapse, and the state is the one used here: the vacuum before the star falls. Fredenhagen and Haag \cite{FH} derived the radiation at late times from the short-distance form of the state at the place where the surface of the star crosses the horizon, ``as long as the back reaction of the radiation on the metric is neglected''; Section~\ref{sec:flux} follows their idea. Dimock and Kay \cite{DK} constructed the scattering theory of the scalar field and Unruh's state on Schwarzschild spacetime. The Hawking effect of a collapsing star was then made a theorem in several settings: Bachelot \cite{Ba}, H\"afner \cite{Hae} for fermions and a rotating charged star, Alford \cite{Alf} for massless bosons and charged models, with a bound for the rate at which the late radiation is reached; for scattering on the collapsing metric see also \cite{Alf0}, for Unruh's state on Kerr spacetime G\'erard, H\"afner and Wrochna \cite{GHW}. For a shell of light Siahmazgi, Anderson, Clark and Fabbri \cite{SACF} gave a method for the full tensor, Ori and Zilberman \cite{OZ} closed formulas just outside the shell, and Siahmazgi, Zenginoglu, Anderson and Fabbri \cite{SAF2} computed the approach to Unruh's state for the spherically symmetric modes, with a tail that falls like $t^{-4}$; see also \cite{SAF}. Wilson \cite{Wi} finds for the shell of light that the tensor approaches its value in Unruh's state like $t^{-3}$, and expects the same mechanism for other collapses; Gralla, Mizuno and Salamat \cite{GMS} argue that the full state outside a Schwarzschild hole approaches Unruh's state, for states that look like the vacuum at infinity and have decaying correlations. Janssen and Verch \cite{JV} describe Hadamard states by data on light cones and apply this to a collapsing body. In all these works the metric is given and does not lose mass. We take the same vacuum and the same picture of its late form. What we add is a metric whose mass falls after the collapse, and an error bound for the semiclassical equation on it. Our bound $\sigma^{-2+\dl}$ for the transient is an upper bound and slower than the tails just quoted.
 
-\emph{Waves.} The weights at infinity are those of Dafermos and Rodnianski \cite{DR}, the commutation with a derivative in $1/r$ that gives more decay is the method of Schlue \cite{Sch} and of Angelopoulos, Aretakis and Gajic \cite{AAG}; Moschidis \cite{Mos} extended the weights to spacetimes that radiate. Sharp rates on dynamical backgrounds that settle down are due to Luk and Oh \cite{LO} and to Gajic and Kehrberger \cite{GK}, conformal methods on Vaidya spacetimes to Coudray \cite{Cou}. On the metrics here the mass changes by a factor, and what we need is weaker than sharp decay but uniform for a time of order $M^3$; we did not find this in the literature.
+\emph{Back-reaction during a collapse.} Kontou and Meda \cite{KM} solve the initial value problem of the semiclassical equation for a homogeneous ball and a conformally coupled field; pure dust is inconsistent there, and some solutions bounce. Guenther, Hoelbling and Varnhorst \cite{GHV} treat the collapse of the scalar quantum field itself numerically, first with $l=0$ and a coherent state. Boyanov, Hilditch and Semi\~ao \cite{BHS} solve the equations numerically for a charged hole with a tensor from two dimensions. Xenos, Anastopoulos and Terzis \cite{XAT} study a two-dimensional model in which correlations at several times remember the state before the collapse. In these works the collapse itself, or a model, is solved; here the collapse is prescribed and the long evaporation after it is treated. For static bodies with back-reaction see Melella and Reyes \cite{MR}, for the vacuum around a static shell Arrechea, Breen, Ottewill, Pisani and Taylor \cite{ABOP}.
 
-\emph{Our own preprints.} In \cite{dS} we proved the corresponding theorem with a positive cosmological constant $\Lambda$ and $\Lambda M^2$ fixed. There waves leave through two horizons and decay exponentially, and the question for $\Lambda=0$ was left open. Several steps are the same, and we repeat them so that this paper can be read alone. Different here are the decay (Section~\ref{sec:waves}), the comparison of states (Sections~\ref{sec:short} and~\ref{sec:adia}) and the behaviour at infinity (Section~\ref{sec:far}). In \cite{S} we proved, for $\Lambda=0$, a \emph{lower bound} for the loss of mass of almost static holes in all states if little falls in, and exact solutions on windows of fixed length in units of $M$. Section~\ref{sec:agree} compares the two. For static holes see \cite{Own}.
+\emph{The state at late times.} Unruh \cite{Un} introduced his state; its Hadamard property on Schwarzschild spacetime is due to Dappiaggi, Moretti and Pinamonti \cite{DMP}, the behaviour of the tensor at large radii was discussed by Candelas \cite{Can}. Alves \cite{Al} compares fields on prescribed Vaidya metrics with a frozen Schwarzschild propagator on finite windows.
 
-(Of \cite{Ha,Bar,HI,Yo83,Yo85,Balb,His,Hu,BMPS,Mat,Can,SAF,Un,DMP,BLSV,LT,LT2,MPRZ,DR,Sch,AAG,Mos,LO,GK,Cou,Pa,BO} we know the abstracts only, or what others write about them. The papers \cite{FNW,Ra,HW,Mo,FH} are quoted for well-known results and were not opened again for this work.) No statement about priority is made; Section~\ref{sec:search} says what was searched.
+\emph{Waves.} The weights at infinity are those of Dafermos and Rodnianski \cite{DR}, the commutation with a derivative in $1/r$ that gives more decay is the method of Schlue \cite{Sch} and of Angelopoulos, Aretakis and Gajic \cite{AAG}; Moschidis \cite{Mos} extended the weights to spacetimes that radiate. Sharp rates on dynamical backgrounds that settle down are due to Luk and Oh \cite{LO} and to Gajic and Kehrberger \cite{GK}, conformal methods on Vaidya spacetimes to Coudray \cite{Cou}. On the metrics here the mass changes by a factor, and what we need is weaker than sharp decay but uniform for a time of order $M^3$; we did not find this in the literature. For general stationary metrics without trapped light Metcalfe, Sterbenz and Tataru \cite{MST} characterise integrated decay by the spectrum; we prove what we need for spherical stars directly. If light is trapped in a stable way there is no uniform rate faster than logarithmic (Keir \cite{Ke}). Logarithms at null infinity in the classical theory were studied by Kehrberger \cite{Keh}.
+
+\emph{Our own preprints.} In \cite{dS} we proved the theorem for general states with a positive cosmological constant $\Lambda$ and $\Lambda M^2$ fixed. There waves leave through two horizons and decay exponentially, and the question for $\Lambda=0$ was left open. Several steps are the same, and we repeat them so that this paper can be read alone. Different here are the decay (Section~\ref{sec:waves}), the comparison of states (Sections~\ref{sec:short} and~\ref{sec:adia}), the behaviour at infinity (Section~\ref{sec:far}) and the collapse (Section~\ref{sec:collapse}). In \cite{S} we proved, for $\Lambda=0$, a \emph{lower bound} for the loss of mass of almost static holes in all states if little falls in, and exact solutions on windows of fixed length in units of $M$. Section~\ref{sec:agree} compares the two. For static holes see \cite{Own}. Version 1.0 of the present paper contained the theorem for general states and left the collapse open.
+
+(Of \cite{Ha,Bar,HI,Yo83,Yo85,Balb,His,Hu,BMPS,dR,Mat,Can,SAF,SAF2,SACF,OZ,Un,DMP,DK,Ba,Hae,Alf,Alf0,GHW,JV,KM,GHV,BHS,XAT,MR,ABOP,BLSV,LT,LT2,MPRZ,DR,Sch,AAG,Mos,LO,GK,Cou,MST,Ke,Keh,Ei,Tol,Ril,Pa,BO} we know the abstracts only, or what others write about them. The papers \cite{FNW,Ra,HW,Mo,FH} are quoted for well-known results and were not opened again for this work.) No statement about priority is made; Section~\ref{sec:search} says what was searched.
 
 \subsection{Idea of the proof}\label{sec:idea}
 In units of $M$ the metric changes at the rate $\eps=M^{-2}$. Take the state at a time $\sigma_0$ and go back in steps of length one. For each step compare the true metric with one that was static before this step, \emph{with the mass that the hole has now}, at $\sigma_0$. Two neighbouring comparison metrics differ during one step, at the age $j$, by $C\eps j$. This produces a smooth solution of the wave equation in both arguments of the two-point function, which then decays while waves leave to infinity and into the hole. If one solution decays like $t^{-(3-\dl)/2}$, the effect at $\sigma_0$ is at most $\sum_jC\eps j\cdot j^{-3+\dl}\le C'\eps$: the errors do not add up over the time $M^3$. With $t^{-1}$ instead, which is what weights $r^p$ with $p\le2$ give, the sum would be $\eps\ln M$. So a little more decay is the point of the proof, and it is needed on the changing metric.
@@ -74,6 +89,8 @@ In units of $M$ the metric changes at the rate $\eps=M^{-2}$. Take the state at 
 Two things make it work. In outgoing coordinates $(u,r)$ the wave operator of the Vaidya metric contains the mass $m(u)$ but not its derivative, so all weighted identities near infinity hold there without an error term. And we do not know the stationary state to be smooth at null infinity, and do not expect it, but a change of the mass enters the conformal metric only with the factor $r^{-3}$, so the response to it is more regular than the solution itself.
 
 The Einstein tensor of the slow metric has the size $\eps$, like the stress tensor. Its flux component is fixed by the rate, that of the stress tensor by $\lH$. So the rate must be $\lH$. The rest of the stress tensor has no flux; near the hole it is absorbed by a static correction of the metric, and for $r\ge20M$ what is left of it is the second term in (\ref{err}).
+
+\emph{The collapse.} The ground state of the star does not seem to be regular enough at null infinity for condition (S). But it is the sum of a fresh state, which satisfies (S), and of smooth waves, one for each age $i=0,1,2,\dots$: the difference of two fresh states, made at the times $i$ and $i+1$ before the collapse. Such a wave is regular when it is made. It then decays for the time $i$ on the star, passes through the collapse in a bounded time, where it can only grow by a constant factor, and decays for the time $\sigma$ on the slowly changing hole. Both kinds of decay add up, and $\sum_i(1+i+\sigma)^{-3+\dl}\le C\sigma^{-2+\dl}$. What is needed in addition is the decay on the star, for all angular momenta $l$. For large $l$ light rays decide, and a multiplier works on every star without circular light rays. For the finitely many small $l$ there is an exact formula: the integral over all times of the square of the wave at a fixed radius is at most $4\sup_\om(\mathsf e^2/\om^2)$ times its energy, where $\mathsf e$ is the regular wave of frequency $\om$ with amplitude one at infinity; and this supremum is finite.
 
 \section{Setting}\label{sec:set}
 \subsection{Static metrics}\label{sec:static}
@@ -100,7 +117,7 @@ Let $b>0$ be a smooth function on $J$, and $h(\rho;m)$ a smooth family of static
 \begin{equation}\label{mdot}
 m'=-\eps\,b(m),\qquad m(0)=1 ,
 \end{equation}
-until the time $\sigma_*$ at which $m=\vt$. Let $\varsigma(\rho)$ be smooth, $0$ for $\rho\le10$ and $-8/\rho$ for $\rho\ge20$, and $\uh:=\sigma-\varsigma(\rho)$, so that $\uh=\sigma$ near the hole and $\uh=u$ for $\rho\ge20$. We consider
+until the time $\sigma_*$ at which $m=\vt$. Let $\varsigma(\rho)$ be smooth with values in $[-0.4,0]$, $0$ for $\rho\le10$ and $-8/\rho$ for $\rho\ge20$, and $\uh:=\sigma-\varsigma(\rho)$, so that $\uh=\sigma$ near the hole and $\uh=u$ for $\rho\ge20$. We consider
 \begin{equation}\label{slow}
 g=M^2\,\gt,\qquad \gt=g_{m(\uh)}+\eps\,h(\rho;m(\sigma)) .
 \end{equation}
@@ -135,7 +152,7 @@ So $\rho\rho'W$ is regular at null infinity on the first slices. A signal that a
 \[
 S'(D):=\sum(1+l+l')^N\,|D_{lm,l'm'}|_{\circ,\circ}<\infty,\qquad |\phi|_\circ:=\sup_{\rho\le2\rho_0}(|\phi|+|d\phi|)+\sup_{\rho\ge\rho_0}\bigl(|\psi|+|n\psi|+\rho^{5/4}|\Ld\psi|\bigr),
 \]
-\emph{the norm $|\cdot|_\circ$ being taken in each argument, with the radius $\rho_0$ of Lemma~\ref{wei}} ($N$ large and fixed). Smooth data up to $x=0$ have $|\Ld\psi|\le Cx^2$. Unruh's state satisfies (S$'$); we do not expect it to satisfy (S) (Section~\ref{sec:short}).
+\emph{the norm $|\cdot|_\circ$ being taken in each argument, with the radius $\rho_0$ of Lemma~\ref{wei}} ($N$ large and fixed). Smooth data up to $x=0$ have $|\Ld\psi|\le Cx^2$. Unruh's state satisfies (S$'$); we do not expect it to satisfy (S) (Section~\ref{sec:short}). The same is true of the state after a collapse (Proposition~\ref{Sprime} and the remark after it).
 
 \medskip
 The stress tensor is $\ev{T_{ab}}=\lim_{p'\to p}D_{ab}(W-H)+$ (a local curvature term), $D_{ab}=\nabla_a\nabla_{b'}-\frac12g_{ab}g^{cd'}\nabla_c\nabla_{d'}$, with the parametrix $H$ of $\Box_g$; the local term makes it conserved \cite{HW,Mo}. $H$ contains a length $\varrho$. One has the scaling
@@ -167,7 +184,7 @@ Consider the metric (\ref{slow}) with any smooth $b>0$ and $h$. There are $C$, $
 For states with \textup{(S$'$)} the last term is $C(1+S(W_1)+S'(D))\,\sigma^{-5/4}$.
 \end{theorem}
 
-\begin{theorem}[main theorem]\label{main}
+\begin{theorem}[approximate solutions, general states]\label{main}
 Let $0<\vt<1$, $\alpha_0\ge0$, and take $b(m):=\lH/m^2$. There are a smooth $h$, a number $C_0$ that depends on $\vt$ only, and numbers $M_0,K,C$ such that for $M\ge M_0$, $|\alpha_i|\le\alpha_0$, every state with \textup{(S)} on the metric (\ref{slow}), all $C\le\sigma\le\sigma_*$, all $r\ge1.9\,\mu$, and all components in the frame,
 \begin{equation}\label{mainest}
 \bigl|\,G_{ab}+\alpha_iH^{(i)}_{ab}-8\pi\ev{T_{ab}}_W\bigr|\le K\frac{1+\ln M}{M^6}\frac{M^2}{r^2}+\frac{C_0}{M^4}\frac{M^4}{r^4}\,[r\ge20M]+C\,(1+S(W))\,\frac{\sigma^{-2+\dl}}{M^4}\frac{M^2}{r^2} .
@@ -183,6 +200,61 @@ M^2\rho^2G_\sigma{}^\rho=-2b\,\eps+O(\eps^2),\qquad 8\pi M^2\rho^2\ev{T_\sigma{}
 \end{equation}
 So if the flux component of (\ref{sce}) holds at one radius up to $o(M^{-4})$ for $M\to\infty$, then $b=\lH/m^2$ on $[\vt,1]$; and if $b$ is allowed to depend on $M$, within a bounded set of smooth functions with a common positive lower bound, then (\ref{mainest}) forces $|b\,m^2/\lH-1|\le C(1+\ln M)/M^2$.
 \end{proposition}
+
+\subsection{A hole that forms by collapse}\label{sec:collst}
+A \emph{collapse metric} is a smooth spherically symmetric metric $\gamma$ with regular centre on $(-\infty,0]\times\R^3$, where the first coordinate $\sigma$ is a time function. $\rho$ is the area radius, lengths are in units of $M$, and there are numbers $R_1\ge40$, $T_0>1$, $\Rs>2$ with
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[(a)] for $\rho\ge R_1$ $\gamma$ is the Schwarzschild metric of mass $1$ and $\sigma=u-8/\rho$; so every slice is a ball that ends at future null infinity;
+\item[(b)] \emph{a star at rest:} for $\sigma\le-T_0$
+\begin{equation}\label{starm}
+\gamma=g_*=-\mathsf N^2dt^2+\mathsf A^2d\rho^2+\rho^2d\Omega^2,\qquad \sigma=t-\mathsf h(\rho),\qquad 0\le\rho<\infty,
+\end{equation}
+with functions $\mathsf N>0$, $\mathsf A>0$ and $\mathsf h$ that are smooth on $\R^3$, $\mathsf A(0)=1$, $\mathsf N^2=\mathsf A^{-2}=1-2/\rho$ for $\rho\ge\Rs$, and
+\begin{equation}\label{untr}
+\frac d{d\rho}\,\frac{\mathsf N}\rho<0\qquad\text{for all }\rho>0:\ \text{\emph{there is no circular light ray};}
+\end{equation}
+\item[(c)] for $-1\le\sigma\le0$ the part $\rho\ge1.9$ is the metric $g_1$ of (\ref{gm}) with its slices: the matter is inside $r=1.9M$.
+\end{itemize}
+Between $-T_0$ and $-1$ nothing else is assumed. The matter is described by $T^{\rm cl}:=G[\gamma]/8\pi$; it is prescribed, no equation of motion for it is solved. Section~\ref{sec:ex} gives examples in which it satisfies the dominant energy condition. In terms of the matter (\ref{untr}) is a bound for the concentration of mass: with the mass $m(\rho)$ inside $\rho$, $2m/\rho=1-\mathsf A^{-2}$, the radial pressure $p$ and the mean density $\bar e=3m/(4\pi\rho^3)$ it reads
+\begin{equation}\label{crit}
+\frac{m(\rho)}\rho\Bigl(1+\frac{p(\rho)}{\bar e(\rho)}\Bigr)<\frac13\qquad\text{at all radii}
+\end{equation}
+(Section~\ref{sec:which}). In particular $\Rs>3$.
+
+\emph{Joining.} Let $k$ be smooth, $k(s)=0$ for $s\le\frac12$, $k(s)=1$ for $s\ge1$, $k'\ge0$; let $m_{\rm sol}$ be the solution of (\ref{mdot}) and $m(s):=1-k(s)(1-m_{\rm sol}(s))$. For $\sigma\ge0$, $\rho\ge1.9\,m(\sigma)$ let
+\begin{equation}\label{join}
+\gt:=g_{m(\uh)}+\eps\,k(\sigma)\,h(\rho;m(\sigma)),\qquad\text{and}\quad g:=M^2\gamma\ (\sigma\le0),\quad g:=M^2\gt\ (\sigma\ge0).
+\end{equation}
+Since $\varsigma$ in Section~\ref{sec:slow} has values in $[-0.4,0]$, we have $\sigma\le\uh\le\sigma+0.4$. So $\gt=g_1$ for $0\le\sigma\le0.1$, and $g$ is smooth. For $\sigma\ge1$ $\gt$ is the metric (\ref{slow}). The Bondi mass of $g$ is $M$ up to the formation of the hole, it does not increase, and it obeys (\ref{rate}) for $\sigma\ge1$. With $b$ and $h$ as in Theorem~\ref{main} put $T^{\rm cl}:=G[g]/8\pi$ for $\sigma\le0$ and $T^{\rm cl}:=0$ for $\sigma\ge0$.
+
+\emph{The state.} For $\sigma\le-T_0$ $W$ is the ground state of the star, that is the vacuum with respect to $t$, given by (\ref{gmode}): no radiation comes in from past null infinity, at any advanced time. Later $W$ is continued by the wave equation; this determines it, because every past directed causal curve that starts at $\sigma\ge s$ meets the slice $\sigma=s$.
+
+\begin{theorem}[a hole formed by a prescribed collapse]\label{coll}
+Let $\gamma$ be a collapse metric, $0<\vt<1$, $\alpha_0\ge0$. There is a number $C_\gamma$ that depends on $\gamma$, $\vt$, $\alpha_0$, $\dl$ but not on $M$, such that with $M_0,K,C_0,C$ as in Theorem~\ref{main} for $M\ge M_0$, $|\alpha_i|\le\alpha_0$, and all components in the frame:
+
+(i) $W$ is a Hadamard state on the whole spacetime.
+
+(ii) \emph{After the formation:} for $C\le\sigma\le\sigma_*$ and all $r\ge1.9\,\mu$
+\begin{equation}\label{collest}
+\bigl|\,G_{ab}+\alpha_iH^{(i)}_{ab}-8\pi\ev{T_{ab}}_W\bigr|\le K\frac{1+\ln M}{M^6}\frac{M^2}{r^2}+\frac{C_0}{M^4}\frac{M^4}{r^4}\,[r\ge20M]+C_\gamma\,\frac{\sigma^{-2+\dl}}{M^4}\frac{M^2}{r^2} .
+\end{equation}
+
+(iii) \emph{At all times} $\sigma\le\sigma_*$, from the star at rest on,
+\begin{equation}\label{collall}
+\bigl|\,G_{ab}+\alpha_iH^{(i)}_{ab}-8\pi\bigl(T^{\rm cl}_{ab}+\ev{T_{ab}}_W\bigr)\bigr|\le\frac{C_\gamma}{M^4}\frac{M^2}{r^2}\bigl(1+[\,\sigma\le0,\ r\le R_1M\,]\ln M\bigr),
+\end{equation}
+where for $r<M$ the factor $M^2/r^2$ is replaced by $1$, and components in the matter are taken in an orthonormal frame of $M^2\gamma$ that is smooth in units of $M$.
+\end{theorem}
+
+\emph{How to read it.} There is a number $M_\gamma$ that depends on the collapse such that for $M\ge M_\gamma$ the last term of (\ref{collest}) is smaller than the first after the time $M^{2+\dl}$ (with another small $\dl$) from the formation of the hole; this is short compared with the lifetime $\sim M^3$. From then on the equation holds in this state up to the error of Theorem~\ref{main}, until the mass is $\vt M$. Before that, (\ref{collall}) is much weaker: its right-hand side is \emph{as large as the quantum source itself}. It says only that, where there is matter with a density of order $M^{-2}$, all quantum terms together are smaller than this density by the factor $C_\gamma M^{-2}(1+\ln M)$; in the vacuum outside the star it says nothing more than that they are bounded. No claim is made that the matter obeys an equation of motion, or that the metric reacts correctly to the quantum tensor before the end of the transient. But the error in the transient can be integrated over time, and so the total energy comes out right:
+
+\begin{corollary}[energy balance at null infinity]\label{bal}
+In the situation of Theorem~\ref{coll} let $F(u):=\lim_{r\to\infty}4\pi r^2\ev{T(n,n)}_W$ be the energy that arrives at future null infinity per unit of retarded time. The limit exists, $F=0$ for $u\le-T_0M$, and, with a number $K'$ that depends neither on $M$ nor on the collapse, for all $u$ up to the end
+\begin{equation}\label{baleq}
+\Bigl|\int_{-\infty}^uF\,du'-\bigl(M-\mu(u)\bigr)\Bigr|\le\frac{C_\gamma+K'(1+\ln M)}M .
+\end{equation}
+\end{corollary}
+In words: until the mass is $\vt M$, the field has carried the energy $(1-\vt)M$ to null infinity, up to an error of order $(1+\ln M)/M$. This holds for the constructed metric; it does not say that the local equation holds during the transient. Theorem~\ref{coll} and Corollary~\ref{bal} are proved in Section~\ref{sec:collapse}.
 
 \section{Waves on slow metrics}\label{sec:waves}
 \subsection{Equation, energy, weights}
@@ -427,7 +499,7 @@ $\Delta_{t-i}$ has evolved for the time $i$ in both arguments. By Lemma~\ref{sta
 \]
 (distinguish $\rho\le i$ and $\rho\ge i$). The products for the two arguments are summable, so the sum in (\ref{series}) is finite in $|\cdot|_{\circ,\circ}$.
 \end{proof}
-We do \emph{not} obtain that $W_m$ is smooth at null infinity: for each solution with $l=0$ the derivative $\psi_x$ at $x=0$ does not depend on time, so the sum of these derivatives need not converge without the factors $x^i$ in $|\cdot|_{\sy j}$. We do not expect smoothness either: by (\ref{w3}) at $x=0$ a mode with $l=0$ and frequency $\om$ has $\psi_{xx}=im\psi/\om$ there, and the integral over small $\om$ of the corresponding mean square diverges. This is why stationary states of two different masses are not compared directly. The next lemma repairs it.
+We do \emph{not} obtain that $W_m$ is smooth at null infinity: for each solution with $l=0$ the derivative $\psi_x$ at $x=0$ does not depend on time, so the sum of these derivatives need not converge without the factors $x^i$ in $|\cdot|_{\sy j}$. We do not expect smoothness either (formal): by (\ref{w3}) at $x=0$ a mode with $l=0$ and frequency $\om$ that is purely outgoing there has $\psi_{xx}=im\psi/\om$, and for the thermal part of the state the integral over small $\om$ of the corresponding mean square diverges. This is why stationary states of two different masses are not compared directly. The next lemma repairs it.
 
 \begin{lemma}[response to a change of the metric]\label{resp}
 Let $\gamma',\gamma''\in\cM$ on $[s,s+10]$ agree for $\uh\le s+1$ and for $\uh\ge s+5$, and let $m',m''$ and $\tilde h',\tilde h''$ differ by at most $d$ in $C^2$ between. Let $\phi',\phi''$ solve the $l$-equations of $\gamma',\gamma''$ and agree before $\uh=s+1$. Then at $\sigma=s+6$
@@ -651,12 +723,299 @@ which is (\ref{mainest}). The mass inside a sphere, defined by $1-2\mu/r=|\nabla
 A static $h$ contributes no flux at first order: a static metric that is invariant under rotations has $G_\sigma{}^\rho=0$. So (\ref{Gsr}) gives the first formula in (\ref{two}), and Theorem~\ref{adia} with (\ref{flux}) the second. If the flux component holds up to $o(M^{-4})$ for a fixed $b$, then $b(m)=\lH/m^2$ for each value $m\in(\vt,1)$, since each is reached after the transient for large $M$. If $b$ depends on $M$, in a bounded set of smooth functions with a positive lower bound, all constants are uniform in $b$, and (\ref{mainest}) for the flux component gives $|2b-2\lH/m^2|\eps\le C\eps^2(1+\ln M)$.
 \end{proof}
 
+\section{Collapse}\label{sec:collapse}
+We prove Theorem~\ref{coll} and Corollary~\ref{bal}. Section~\ref{sec:need} says what the adiabatic theorem needs, Section~\ref{sec:wstar} treats waves on the star at rest, Sections~\ref{sec:fresh} and \ref{sec:thr} the state before and during the collapse, and Section~\ref{sec:pcoll} contains the proof of the theorem. Section~\ref{sec:after} shows that the state satisfies (S$'$) and proves the corollary. Sections~\ref{sec:ex} and \ref{sec:which} contain an example and the question which stars are allowed. $C_\gamma$ denotes constants that depend on the collapse metric, and $C_{l}$ now stands for $C_\gamma(1+l)^{C_\gamma}$ where the star or the collapse is concerned.
+
+\subsection{What the adiabatic theorem needs}\label{sec:need}
+The state $W$ of Theorem~\ref{adia} enters its proof at one place only, the paragraph ``Last term''. The following is enough there.
+\begin{proposition}\label{SSS}
+Let the metric be (\ref{join}), let $\Wt=W_1+\sum_{i\ge0}D_i$ for $\sigma\ge0$, where $W_1$ satisfies \textup{(S)} up to positivity, and the $D_i$ are smooth bisolutions whose parts $D_{i;lm,l'm'}$ satisfy, for a number $S''$, every $i$, and with $L:=1+l+l'$ and a large fixed $n$:
+
+(1) for $l,l'\le l_M$ and $\sigma,\sigma'\ge1$ the products of one of the quantities (\ref{p1}) in each argument are at most $S''L^{-n}(1+i+\sigma)^{-\beta}(1+i+\sigma')^{-\beta}$, and with $\Ld\psi$ in one or both arguments the factor $(1+i+\sigma)^{-\beta}$ is replaced by $\rho^{-1/2}(1+i+\sigma)^{-\beta}+(\rho+i+\sigma)^{-3/2}$;
+
+(2) for all $l,l'$ the same products, with $\rho^{1/2}\Ld\psi$, are at most $S''L^{-n}(1+i)^{-2}$.
+
+Then (\ref{ad}) holds with the last term $C\,(1+S(W_1)+S'')\,\sigma^{-2+\dl}$.
+\end{proposition}
+\begin{proof}
+Up to ``Last term'' the proof of Theorem~\ref{adia} does not contain the state, and it uses the metric for $\sigma\le1$ only through $\gt\in\cM$. There $\Wt-V_{j_1}$ is the sum of three parts. The first, $W_1$ minus the evolution of $\Rr^{(t)}$, and the second, the evolution of the $\Delta_{t-i}$, are estimated as printed and give $C(1+S(W_1))\sigma_0^{-2+\dl}\rho^{-2}$. The third is $\sum_iD_i$. By (\ref{cl}) and ``Weights in $\rho$'' its contribution to the component $(n,n)$ is at most $CS''x^2\sum_i(1+i+\sigma_0)^{-3+\dl}\le CS''x^2\sigma_0^{-2+\dl}$. The components $(\Ld,\Ld)$, $(\Ld,n)$ and the sphere part without $\Ld\phi\,n\phi$ are at most $CS''x^2\sum_i[\rho^{-1}(1+i+\sigma_0)^{-3+\dl}+(\rho+i+\sigma_0)^{-3+\dl}]$, and $\Ld\phi\,n\phi$ is bounded by the geometric mean. For $l>l_M$ (2) gives a finite sum over $i$, and $\sum_{L>l_M}L^{C-n}\le\sigma_*^{-3}$ for $n$ large.
+\end{proof}
+A state that is Unruh's state as long as the hole is static is also of this form (Lemma~\ref{stlem}); for it the exponent $-\frac54$ in Theorem~\ref{adia} can be replaced by $-2+\dl$. We do not use this.
+
+\emph{Where the condition on the state is used.} (S) for a \emph{given} state, or a substitute for it, is needed only in ``Last term''. Theorem~\ref{main} and Proposition~\ref{forced} contain the state only through (\ref{ad}). At all other places (Lemmas~\ref{comp} and \ref{stlem}, Proposition~\ref{modes}, the formulas (\ref{impr}), (\ref{conf})) (S) is used for the reference functions $\Rr^{(t)}$ and for what evolves from them in a bounded time, and these have it by construction; or it occurs in a statement about static metrics that is not applied to the given state. So for a state after a collapse (S) is never used for the state as a whole.
+
+\subsection{Waves on a star at rest}\label{sec:wstar}
+Let $g_*$ be the metric (\ref{starm}) with (\ref{untr}). Put $dy=(\mathsf A/\mathsf N)\,d\rho$, $y=0$ at the centre, $u=t-y$, $v=t+y$, $\psi=\rho\phi$, $\ell=l(l+1)$. The equation of the $l$-part is
+\begin{equation}\label{wst}
+\psi_{tt}-\psi_{yy}+V\psi=0,\qquad V=\ell\,\frac{\mathsf N^2}{\rho^2}+\frac{\rho_{yy}}\rho,\qquad y>0,\quad\psi=O(y^{l+1})\ (y\to0).
+\end{equation}
+$\rho$ is an odd smooth function of $y$, so $V_0:=\rho_{yy}/\rho$ is smooth and even at $y=0$, and $V-\ell/y^2$ is smooth there. For $\rho\ge\Rs$ $V=f(\ell\rho^{-2}+2\rho^{-3})$, $f=1-2/\rho$; this is positive and has $V_y<0$ for $\rho>3$. Let
+\[
+E(\sigma):=\int_0^\infty\Bigl(\frac{\rho^2}{1+\rho^2}\phi_\sigma^2+\rho^2\phi_\rho^2+\ell\phi^2\Bigr)d\rho\quad\text{on the slice},\qquad\mathsf E:=\tfrac12\int_0^\infty(\psi_t^2+\psi_y^2+V\psi^2)dy .
+\]
+$\partial_t=\partial_\sigma$ is a timelike Killing field everywhere. Its energy on a slice $\sigma=\mathrm{const}$ is comparable with $E$, and on slices $t=\mathrm{const}$ it is $\mathsf E=\frac12\int(\rho^2\phi_t^2+\rho^2\phi_y^2+\ell\mathsf N^2\phi^2)dy$. So
+\begin{equation}\label{enst}
+E(\sigma)+\int_s^\sigma\psi_\sigma^2|_{x=0}\,d\sigma'\le C\,E(s)\qquad(s\le\sigma),\ \text{ for all }l .
+\end{equation}
+\begin{lemma}[integrated decay on every star without trapped light]\label{star}
+For every $\rho_2$ there is a constant $C$ that depends on $g_*$ and $\rho_2$, not on $l$, with
+\begin{equation}\label{iled}
+\int_s^\infty\!\!\int_{\rho\le\rho_2}\bigl(\rho^2\phi_\sigma^2+\rho^2\phi_\rho^2+(1+\ell)\phi^2\bigr)d\rho\,d\sigma\le C\,E(s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Step 1: large $l$.} Let $W_0:=\mathsf N^2/\rho^2$. By (\ref{untr}) $-\partial_yW_0>0$ for $\rho>0$; this function behaves like a positive multiple of $\rho^{-3}$ at the centre and at infinity, so $-\partial_yW_0\ge c\rho^{-3}$. $V_0$ is smooth and even at the centre and $V_{0y}=O(\rho^{-4})$ at infinity, so $|V_{0y}|\le C\rho^{-3}$. Hence there is an $L_0$ with
+\[
+-V_y\ge\tfrac c2\,\ell\rho^{-3}\qquad\text{for all }\rho>0,\ l\ge L_0 .
+\]
+Use (\ref{morid}) with $F=y/z$, $z:=1+y$: $F_y=z^{-2}$, $F_{yyy}=6z^{-4}$. Subtract the derivative $\partial_y(q\psi^2)$, $q=-3z^{-3}$, on both sides; this adds $q_y\psi^2+2q\psi\psi_y$ to the bulk, which becomes
+\[
+2z^{-2}\psi_y^2-6z^{-3}\psi\psi_y+6z^{-4}\psi^2-FV_y\psi^2\ \ge\ \tfrac14z^{-2}\psi_y^2+\tfrac34z^{-4}\psi^2+\tfrac c2\,\ell F\rho^{-3}\psi^2,
+\]
+because $2a^2-6ab+6b^2=6(b-\frac a2)^2+\frac12a^2=2(a-\frac32b)^2+\frac32b^2$. This holds at every point. (No Hardy inequality at fixed $t$ is used in the bulk; the slices are not $t=\mathrm{const}$.) At $y=0$ all boundary terms vanish, since $\psi=O(y^{l+1})$ and $F(0)=0$. At $x=0$ the flux is $2F\psi_\sigma^2$, bounded by (\ref{enst}). The densities on the slices are at most $CE$, by the Hardy inequality in (\ref{hardy}), which holds from $\rho=0$ on, and because near infinity they contain, besides terms with $V\psi^2$, $F_{yy}\psi^2$, $q\psi^2$, only $\psi_t+\psi_y=f\Ld\psi$. So
+\[
+\int_s^\infty\!\!\int\bigl(z^{-2}\psi_y^2+z^{-4}\psi^2+\ell F\rho^{-3}\psi^2\bigr)dy\,d\sigma\le CE(s).
+\]
+Near the centre $F\rho^{-3}\psi^2$ is comparable with $\phi^2$. For $\psi_t^2$ multiply (\ref{wst}) by $H\psi$, $H$ a cut-off, $1$ for $\rho\le\rho_2$: $\iint H\psi_t^2\le\iint(H\psi_y^2+HV\psi^2+\frac12|H_{yy}|\psi^2)+$ (densities on the ends). All terms on the right are already bounded, without loss of powers of $l$. This is (\ref{iled}) for $l\ge L_0$.
+
+\emph{Step 2: an exact bound for each $l$ and each radius.} The operator $\mathsf H=-\partial_y^2+V$ on $L^2(0,\infty)$, with $\psi(0)=0$ for $l=0$, is self-adjoint and $\ge0$, since its form is $\int(\rho^2\phi_y^2+\ell\mathsf N^2\phi^2)dy$. For $\om>0$ let $\mathsf u(\om,y)$ be the solution of $-\mathsf u''+V\mathsf u=\om^2\mathsf u$ with $\mathsf u=y^{l+1}(1+O(y^2))$ at $y=0$. As $V$ is integrable at infinity,
+\[
+\mathsf u=\mathsf a(\om)\bigl[\sin(\om y+\theta(\om))+o(1)\bigr],\quad\mathsf u'=\om\,\mathsf a(\om)\bigl[\cos(\om y+\theta(\om))+o(1)\bigr]\quad(y\to\infty),\qquad\mathsf a(\om)>0 .
+\]
+($\mathsf a=0$ would give $\mathsf u=0$.) Let $\mathsf e(\om,y):=\mathsf u/\mathsf a$: the regular wave with amplitude one at infinity. No solution $\mathsf u$ is square integrable, and at $\om=0$ $\mathsf u$ is $\rho$ times the regular static solution, which does not decrease (Step 3); so $\mathsf H$ has no eigenvalues. The map $\hat f(\om)=\int\mathsf e(\om,y)f(y)dy$ is then an isometry from $L^2(dy)$ to $L^2((0,\infty),\frac2\pi d\om)$ that turns $\mathsf H$ into multiplication by $\om^2$. This is the classical expansion theorem of Weyl, Titchmarsh and Kodaira; here is the reason. For $\om>0$ let $\mathsf f$ be the solution with $\mathsf f=e^{i\om y}(1+o(1))$ at infinity; it exists because $V$ is integrable there. Then $\mathsf e=\operatorname{Im}(e^{i\theta}\mathsf f)$ and $\mathsf e\,\mathsf f'-\mathsf e'\mathsf f=-\om e^{-i\theta}$, so the resolvent $(\mathsf H-\om^2-i0)^{-1}$ has the kernel $\frac1\om e^{i\theta}\mathsf e(\om,y_<)\mathsf f(\om,y_>)$, locally uniformly in $\om>0$, where $y_<$ and $y_>$ are the smaller and the larger of the two points. Its imaginary part is $\frac1\om\mathsf e(\om,y)\mathsf e(\om,y')$. By Stone's formula the spectral measure of $\mathsf H$ on $(0,\infty)$ has the kernel $\frac1\pi\cdot\frac1\om\,\mathsf e(\om,y)\mathsf e(\om,y')\,d(\om^2)=\frac2\pi\,\mathsf e(\om,y)\mathsf e(\om,y')\,d\om$. As $\mathsf H\ge0$ and $0$ is no eigenvalue, there is nothing else. For data at $t=0$ that are smooth with compact support on $\R^3$, with $\hat f_0,\hat f_1$ belonging to $\psi,\psi_t$,
+\[
+\psi(t,y)=\frac2\pi\int_0^\infty\mathsf e(\om,y)\Bigl(\hat f_0\cos\om t+\hat f_1\frac{\sin\om t}\om\Bigr)d\om,\qquad\mathsf E=\frac1\pi\int_0^\infty\bigl(\om^2|\hat f_0|^2+|\hat f_1|^2\bigr)d\om .
+\]
+At fixed $y$ this is a cosine and a sine transform in $t$. By Plancherel's formula (the mixed term is odd in $t$)
+\begin{equation}\label{sharp}
+\int_{-\infty}^\infty\psi(t,y)^2dt=\frac4\pi\int_0^\infty\frac{\mathsf e^2}{\om^2}\bigl(\om^2\hat f_0^2+\hat f_1^2\bigr)d\om\ \le\ 4\,\sup_{\om>0}\frac{\mathsf e(\om,y)^2}{\om^2}\ \mathsf E ,
+\end{equation}
+and in the same way $\int\psi_t^2dt\le4\sup_\om\mathsf e^2\,\mathsf E$, $\int\psi_y^2dt\le4\sup_\om(\mathsf e_y^2/\om^2)\,\mathsf E$.
+
+\emph{Step 3: the suprema are finite.} We show for each $l$ and each $Y$
+\begin{equation}\label{Bl}
+B_l(Y):=\sup_{\om>0,\ 0<y\le Y}\Bigl[\frac{\mathsf e^2}{\om^2y^2}+\mathsf e^2+\frac{\mathsf e_y^2}{\om^2}\Bigr]<\infty .
+\end{equation}
+\emph{Frequencies in a compact part of $(0,\infty)$.} $\mathsf u y^{-l-1}$ and $\mathsf u'y^{-l}$ are continuous in $(\om,y)$ up to $y=0$, and $\mathsf a$ is continuous and positive, because the asymptotic form is reached uniformly for such $\om$.
+
+\emph{Small frequencies.} Let $Y_1$ be so large that $\rho\ge\max(\Rs,4)$ for $y\ge Y_1$. There
+\[
+\mathsf Q(\om,y):=\mathsf u'^2+(\om^2-V)\mathsf u^2,\qquad\mathsf Q_y=-V_y\mathsf u^2\ge0,\qquad\mathsf Q(\om,\infty)=\om^2\mathsf a(\om)^2 .
+\]
+For $\om=0$ $\mathsf u=\mathsf u_0$ is a constant times $\rho\,\phi_0$ with the regular static solution $\phi_0$ of (\ref{wst}). For $l=0$ $\phi_0=1$, and for $\rho\ge\Rs$ $\mathsf Q(0,y)$ is a positive constant times $f^2-2f/\rho=f(1-4/\rho)$, which is positive for $\rho>4$. For $l\ge1$ $(\rho^2\frac{\mathsf N}{\mathsf A}\phi_0')'=\ell\mathsf N\mathsf A\phi_0$ and $\phi_0>0$ near the centre, so $\phi_0$ is positive and increasing for all $\rho$. For $\rho\ge\Rs$ it is a combination of the Legendre functions $P_l(\rho-1)$ and $Q_l(\rho-1)$; as $Q_l\to0$, the coefficient of $P_l$ is positive, and $\mathsf u_0\sim c\rho^{l+1}$, $\mathsf u_0'\sim c(l+1)\rho^l$, $\mathsf Q(0,y)\sim c^2\rho^{2l}[(l+1)^2-l(l+1)]>0$. So in all cases there is a $Y'\ge Y_1$ with $\mathsf Q(0,Y')>0$. By continuity $\mathsf Q(\om,Y')\ge\frac12\mathsf Q(0,Y')=:q_0$ for $0<\om\le\om_1$, and by monotony
+\[
+\om^2\mathsf a(\om)^2\ge q_0:\qquad\mathsf a(\om)\ge\sqrt{q_0}/\om,\qquad\mathsf e\le C\om\,y^{l+1},\quad|\mathsf e_y|\le C\om\,y^l\quad(y\le Y).
+\]
+\emph{Large frequencies.} For $0<y\le1$ put $\zeta=\om y$, $\mathsf u=\om^{-l-1}\mathsf v(\zeta)$: $-\mathsf v''+(\ell\zeta^{-2}+\om^{-2}\mathsf b)\mathsf v=\mathsf v$ with $\mathsf b=V-\ell y^{-2}$ bounded. Let $\mathsf S,\mathsf C$ be the Riccati--Bessel functions, $\mathsf S\sim\zeta^{l+1}$, $\mathsf C\sim\zeta^{-l}$ at $0$ up to constants, $\mathsf M:=\min(1,\zeta^{l+1})$; then $|\mathsf S|,|\mathsf S'|\zeta/(1+\zeta)\le C\mathsf M$, $|\mathsf C|\le C\max(1,\zeta^{-l})$. In the Volterra equation $\mathsf v=c\,\mathsf S+\om^{-2}\int_0^\zeta G(\zeta,\zeta')\mathsf b\,\mathsf v\,d\zeta'$, $G=\pm[\mathsf S(\zeta)\mathsf C(\zeta')-\mathsf C(\zeta)\mathsf S(\zeta')]$, one has $\int_0^\zeta|G|\mathsf M(\zeta')d\zeta'\le C\zeta\,\mathsf M(\zeta)\le C\om\mathsf M(\zeta)$. So $\mathsf v=c\,\mathsf S+O(\mathsf M/\om)$, and the same for the first derivative. At $\zeta=\om$ $\mathsf v'^2+\mathsf v^2\to c^2$ for $\om\to\infty$. For $y\ge1$ $|(\mathsf u'^2+\om^2\mathsf u^2)_y|\le\frac{|V|}\om(\mathsf u'^2+\om^2\mathsf u^2)$, and $\int_1^\infty|V|dy<\infty$: this quantity changes only by a factor $e^{\pm C/\om}$. Hence $\mathsf a\ge c'\om^{-l-1}$ for large $\om$, $\mathsf e\le C\mathsf M(\om y)\le C\min(1,\om y)$, $|\mathsf e_y|\le C\om$ for $y\le1$, and $\mathsf e$, $\mathsf e_y/\om$ are bounded for $y\ge1$. This proves (\ref{Bl}).
+
+\emph{Step 4: from $t=\mathrm{const}$ to the slices.} Let $l<L_0$. First let the data on the slice $\sigma=s$ vanish for $\rho\ge r_1$. Continue the slice beyond $r_1$ as a spacelike surface that becomes $t=\mathrm{const}$, with zero data there. This is a Cauchy surface, the solution is the same for $\sigma\ge s$, and $\mathsf E\le CE(s)$. (\ref{sharp}) and (\ref{Bl}), integrated over $y\le Y$, give (\ref{iled}): $\phi^2$ and $\rho^2\phi_y^2$ are at most $C(\psi^2/y^2+\psi_y^2)$. In general replace the data $(\phi,\phi_\sigma)$ by $\chi(\rho/r_1)(\phi,\phi_\sigma)$. For $r_1\to\infty$ the energy $E(s)$ of the difference tends to $0$, since $\int_{r_1}^\infty\phi^2d\rho\le4\int_{r_1}^\infty\rho^2\phi_\rho^2d\rho$. So (\ref{iled}) holds for all solutions with $E(s)<\infty$. There are finitely many $l<L_0$.
+\end{proof}
+(\ref{sharp}) is an equality for a suitable sequence of data, so $4\sup_\om\mathsf e^2/\om^2$ is the best constant at each radius; in flat space, $l=0$, it is $4y^2$. For $l=0$ (\ref{iled}) contains $\phi^2$, more than Lemma~\ref{mor}. The condition (\ref{untr}) is used only in Step~1. It is natural: if $\mathsf N/\rho$ has a local minimum, light is trapped in a stable way, and for such stars there is no uniform rate of decay faster than logarithmic if no bound on $l$ is assumed (Keir \cite{Ke}). For general stationary metrics without trapped light Metcalfe, Sterbenz and Tataru \cite{MST} characterise integrated decay by the spectrum (we know the abstract only). We do not use this.
+
+\begin{lemma}[decay on the star]\label{stdec}
+Let $\rho_\gamma\ge\max(R_1,\rho_0)$ be a large radius, and let $E_p,K_a,\EE,|\cdot|_*$ be formed with $\rho_\gamma$. On $g_*$ Lemmas \ref{wei}, \ref{com}, \ref{dec} and \ref{pt} hold for all $l$. Moreover for every $j$ there is a $k$ such that for $T=\sigma-s\ge1$ all derivatives of $\phi$ of order $\le j$ in $\rho\le2\rho_\gamma$ are at most $C_lT^{-\beta}|\psi|_{C^k}(s)$, and $|\partial_u^{i'}(x\partial_x)^i\psi|\le C_lT^{-1+\dl}|\psi|_{C^k}(s)$ for $x\le1/\rho_\gamma$, $i+i'\le j$. The same holds backwards in time, with $v$ and past null infinity in place of $u$ and future null infinity.
+\end{lemma}
+\begin{proof}
+The proofs of Lemmas \ref{wei}, \ref{com}, \ref{dec} use the identities (\ref{rpid}), (\ref{Kid}) and (\ref{morid}) with cut-offs in $\rho\ge\rho_\gamma$, where the metric is Schwarzschild, the energy estimate, and integrated decay for $\rho\le2N$: now (\ref{enst}) and Lemma~\ref{star}. There are no terms with $\eps$, so all $l$ are allowed. In Lemma~\ref{pt} the estimates (\ref{rays}) for $\rho\ge\rho_\gamma$ are unchanged. For bounded $\rho$ there is no horizon now, and we argue as follows. $\partial_\sigma$ commutes with the equation, so $E(\partial_\sigma^i\phi)(\sigma)\le C_lT^{-3+\dl}\EE(\partial_\sigma^i\phi)(s)\le C_lT^{-3+\dl}|\psi|^2_{C^{k}}(s)$. As $\partial_\sigma$ is timelike, the equation for $\Phi:=\phi_l(\sigma,\rho)Y_{l0}$ on $\R^3$ is elliptic on the slices for given $\partial_\sigma\Phi$, $\partial_\sigma^2\Phi$, with smooth coefficients that do not contain $l$. So the $H^{j+2}$-norm of $\Phi$ on the ball $\rho\le2\rho_\gamma$ is at most $C\sum_{i\le j+2}\|\partial_\sigma^i\Phi\|_{H^1(\rho\le3\rho_\gamma)}\le C\sum_iE(\partial_\sigma^i\phi)^{1/2}$. Sobolev's inequality on $\R^3$ gives the pointwise bound for $\Phi$, and $|Y_{l0}|\ge c$ at the pole. The bounds for $(x\partial_x)^i\psi$ are the second half of the proof of Lemma~\ref{sta}. $g_*$ is invariant under $t\to-t$.
+\end{proof}
+
+\subsection{Fresh states and the ground state of the star}\label{sec:fresh}
+Condition (S) makes sense on slices that are balls: as conformal factor one takes, in place of $x=1/\rho$, a smooth positive rotation invariant function that is $1/\rho$ for $\rho\ge R_1$. In matter the potential in (\ref{Ph}) is $\hat Q=-\frac16R[\gh]+\frac16\rho^2R[\gt]$ with this function in place of $1/\rho$, which is smooth also at the centre. Lemma~\ref{comp} remains true for metrics with regular centre that are (\ref{vai}) for large $\rho$. Its proof uses only that the conformal metric and the potential are smooth on a compact slab and a little beyond $x=0$, that $\sigma$ is a time function there, and that nothing enters through the ends of the slab. Now the slab contains the centre, in the coordinates of $\R^3$ nothing is singular there, and there is no inner end. The constants depend on the metrics and on the length of the time interval.
+\begin{lemma}[a fresh state on the star]\label{fresh}
+On $g_*$ there is a rotation invariant Hadamard state $\Rr^{(0)}$ for $\sigma\ge-1$ that satisfies \textup{(S)} there.
+\end{lemma}
+\begin{proof}
+Write Minkowski's metric $g_0$ and $g_*$ in the same coordinates $(\sigma,\rho)$, both with $\sigma=u-8/\rho$ for $\rho\ge R_1$; there they are (\ref{vai}) with $m=0$ and $m=1$. Let $\kappa$ be a smooth function of $\uh$ with $\kappa=0$ for $\uh\le-2$, $\kappa=1$ for $\uh\ge-1$, and $\gamma_0:=(1-\kappa)g_0+\kappa g_*$. In both metrics $\partial_\sigma$ is timelike and the slices $\sigma=\mathrm{const}$ are spacelike. Both properties are convex, and together they imply the Lorentzian signature and that $\sigma$ is a time function. For large $\rho$ $\gamma_0$ is (\ref{vai}) with $m=\kappa(u)$, so its conformal metric is smooth across $x=0$. For $\sigma\le-2.4$ $\gamma_0$ is flat; take the Minkowski vacuum there. With $\cos\alpha$ the scalar product of the directions,
+\[
+\rho\rho'W=\frac1{4\pi^2}\bigl[-(u-u')^2xx'-2(u-u')(x'-x)+2(1-\cos\alpha)\bigr]^{-1}\quad(u-u'\to u-u'-i0).
+\]
+This is regular in $x,x'$ up to and across $0$. Minkowski space is conformal to a part of the Einstein cylinder, the factor from the metric of the cylinder to $x^2g_0$ is smooth and positive across future null infinity, and the vacuum corresponds to the vacuum of the conformally coupled field of the cylinder, a Hadamard state. So the smooth part is smooth up to $x=0$: (S) holds on the first slab. By Lemma~\ref{comp}, in the form just described, it holds in all later slabs in a bounded time. $\Rr^{(0)}$ is the result for $\sigma\ge-1$, where $\uh\ge-1$ and $\gamma_0=g_*$.
+\end{proof}
+Let $\Rr^{(t)}$ be the shift of $\Rr^{(0)}$ by $t$ and $\Delta_t:=\Rr^{(t-1)}-\Rr^{(t)}$, for $\sigma\ge t-1$. By Lemma~\ref{comp} (two states with (S) on the same metric) $\rho\rho'\Delta_t$ is $C^k$ up to $x=0$ for all $k$, with parts $\le C_n(1+l)^{-n}$, and the $\Delta_t$ are shifts of one another.
+\begin{lemma}[ground state]\label{ground}
+On $g_*$, for every $t$ and $\sigma,\sigma'\ge t$, the sum
+\begin{equation}\label{gser}
+W_*:=\Rr^{(t)}+\sum_{i\ge0}\Delta_{t-i}
+\end{equation}
+converges, does not depend on $t$, is a Hadamard state, and is the ground state of the star: its $l$-part is
+\begin{equation}\label{gmode}
+\mathsf w_*=\int_0^\infty\frac{d\om}{4\pi\om}\,\psi_\om(y)\overline{\psi_\om(y')}\,e^{-i\om(t-t')},
+\end{equation}
+where $\psi_\om$ is the solution that is regular at the centre and has the form $e^{-i\om y}+c(\om)e^{i\om y}+o(1)$ for $y\to\infty$.
+\end{lemma}
+\begin{proof}
+\emph{Convergence.} At the time $t$ $\Delta_{t-i}$ has evolved for the time $i$ in each argument. By Lemma~\ref{stdec} its norms, with any number of derivatives for bounded $\rho$ and of $x\partial_x$, $\partial_u$ for large $\rho$, are at most $C_n(1+l)^{C_\gamma-n}(1+i)^{-2+2\dl}$. So (\ref{gser}) converges, $W_*-\Rr^{(t)}$ is smooth, and $W_*$ has the singularity and the commutator of a Hadamard state. The sum is the limit of $\Rr^{(t-i)}$ for $i\to\infty$, so it is positive and does not depend on $t$. It remains to compute, for one $l$ and real test functions $F_1,F_2$ of $(t,y)$ with compact support in $y>0$, the limit of $\mathsf w^{(0)}(F_1^T,F_2^T)$ for $T\to\infty$, where $\mathsf w^{(0)}$ belongs to $\Rr^{(0)}$ and $F^T$ is the shift of $F$ by $T$. This is the proof of Proposition~\ref{modes} with one channel instead of two.
+
+\emph{Moving the test functions back.} Let $\Phi_j$ solve $4\Phi_{uv}+V\Phi=F_j$, $\Phi_j=0$ in the future of $\supp F_j$. By Lemma~\ref{stdec}, backwards in time: at bounded $\rho$ all derivatives of $\Phi_j$ are $O((1+|t|)^{-\beta})$; for large $\rho$ $|\Phi_j|\le C(1+|v|)^{-1+\dl}$, $|\Phi_{j,v}|\le C(1+|v|)^{-\beta}$ uniformly in $u$, and $\Phi_j\to\mathsf a_j(v)$ for $u\to-\infty$ at fixed $v$. $\Phi_j=0$ for $v\ge A$. Let $\chi_0$ be smooth, $0$ on $(-\infty,0]$, $1$ on $[1,\infty)$. For large $T$ the operator $4\partial_u\partial_v+V$ maps the function $\chi_0(\uh)\Phi_j^T$, which has compact support, to $F_j^T-F_j'$, with
+\[
+\supp F_j'\subset\{0\le\uh\le1,\ v\le A+T\},\qquad F_j'=-4\chi_0'(u)\,\partial_v\Phi_j^T\quad\text{where }\uh=u .
+\]
+So $\mathsf w^{(0)}(F_1^T,F_2^T)=\mathsf w^{(0)}(F_1',F_2')$. Fix $v_3>3$ such that $\rho\ge\max(R_1,40)$ on $\{0\le u\le1,\,v\ge v_3\}$, and split $F_j'=F_j^{\rm in}+F_j^{\rm far}$ with a cut-off $\chi_3(v)$, $F_j^{\rm far}=\chi_3F_j'$ supported in $v\ge v_3$, $F_j^{\rm in}$ in $v\le v_3+1$. For every $k$ $|F_j^{\rm in}|_{C^k}=O(T^{-\beta})$.
+
+\emph{Pairs with $F^{\rm in}$.} By (S), and with metric, potential and smooth part continued to $x<0$ as in the proof of Lemma~\ref{comp}, $\rho\rho'\Rr^{(0)}$ is on a neighbourhood of $\{0\le\uh\le1,x\ge0\}$ the restriction of a two-point function with the wave front set of a Hadamard state. This set contains no covector that vanishes in one of the two arguments. So the function $G(p'):=\mathsf w^{(0)}(F_1^{\rm in},p')$ is $C^2$ in $p'$ up to $x'=0$, bounded there with its derivatives in $(u',x')$ by $C|F_1^{\rm in}|_{C^k}=O(T^{-\beta})$. (There are singularities in this region: at $u=u'$, $v=v'$, and at $v'=u$, $u'=v$, the ray through the centre. They are integrated over.) So the pair $(F_1^{\rm in},F_2^{\rm in})$ tends to $0$, and
+\[
+\mathsf w^{(0)}(F_1^{\rm in},F_2^{\rm far})=4\iint\chi_0'(u')\,\partial_{v'}(\chi_3G)\,\Phi_2^T\,du'dv'=O(T^{-\beta}),
+\]
+because $\partial_{v'}G=O(r(v')^{-2}T^{-\beta})$ and $\Phi_2$ is bounded.
+
+\emph{Far pairs.} For $u,u'\in[0,1]$, $v,v'\ge v_3$ no ray through the centre joins the two points, and as in Step 3 of Proposition~\ref{modes}
+\[
+\mathsf w^{(0)}=-\frac1{4\pi}\Gamma\bigl[\ln(u-u'-i0)+\ln(\mathcal V-\mathcal V'-i0)\bigr]+(\text{smooth up to }x=x'=0).
+\]
+Integrate by parts in $v$ and $v'$ and proceed as in Step 4, ``right--right'', of that proof: with $v=T+y$, $v'=T+y'$ the limit is
+\[
+16\int\!\!\int\mathsf a_1(y)\,\mathsf a_2(y')\,\frac{-1}{4\pi(y-y'-i0)^2}\,dy\,dy'=16\int_0^\infty\frac{d\om}{4\pi}\,\om\,\hat{\mathsf a}_1(\om)\overline{\hat{\mathsf a}_2(\om)},\qquad\hat{\mathsf a}(\om)=\int\mathsf a(y)e^{-i\om y}dy ;
+\]
+the terms with $\ln(u-u')$ carry $\partial_v\partial_{v'}\Gamma=O(r^{-2}r'^{-2})$ and vanish in the limit, the terms from $\partial\chi_3$ contain $\Phi_j^T$ at bounded $v$ and vanish too.
+
+\emph{Modes.} Apply $\psi(F^T)=\psi(F')$ to $\psi_\om e^{-i\om t}$. The incoming part gives $-4\int\Phi_v^Te^{-i\om v}dv$, the outgoing part $e^{-i\om u}(1+O(1/r))$ gives $0$ in the limit, and so does $F^{\rm in}$. So $\ev{F,\psi_\om}=-4i\om\hat{\mathsf a}(\om)$, and the limit is $\int_0^\infty\frac{d\om}{4\pi\om}\ev{F_1,\psi_\om}\overline{\ev{F_2,\psi_\om}}$, that is (\ref{gmode}). As $\psi_\om$ is $2$ times $\mathsf e(\om,\cdot)$ of Lemma~\ref{star} up to a phase, (\ref{gmode}) is $\frac12\mathsf H^{-1/2}e^{-i(t-t')\mathsf H^{1/2}}$: the ground state.
+\end{proof}
+
+\subsection{Through the collapse}\label{sec:thr}
+\begin{lemma}\label{thr}
+Let $\phi_l$ solve the wave equation of $(\gamma,\gt)$ for $\sigma\ge-T_0-1$ (for $\sigma\ge0$ on $\rho\ge1.9\,m$). For $M\ge M_0$, with constants independent of $M$:
+(a) $E(\sigma)\le C_\gamma E(-T_0-1)$ for $-T_0-1\le\sigma\le1$, with $C_\gamma$ independent of $l$;
+(b) $\EE(1)\le C_l\,\EE(-T_0-1)$, both formed with $\rho_\gamma$;
+(c) all derivatives of $\phi_l$ of order $\le j$ for $\rho\le2\rho_\gamma$, $-T_0-1\le\sigma\le1$, are at most $C_l\sum_{i\le j+3}E(\partial_\sigma^i\phi)^{1/2}(-T_0-1)$.
+
+For $-T_0\le\sigma\le0$ $E(\sigma)$ stands for the energy of $\phi_l$ on the slice with respect to the vector field $X$ in the proof, since $\rho$ need not be a coordinate inside the matter; for $\sigma\le-T_0$ and $\sigma\ge0$ it is comparable with the integral used before. ``$\rho\le2\rho_\gamma$'' means the part of the slice that is not in the exterior region $\rho>2\rho_\gamma$.
+\end{lemma}
+\begin{proof}
+(a) Let $X$ be a smooth, rotation invariant, future directed timelike vector field on $-T_0-1\le\sigma\le0$, equal to $\partial_\sigma$ for $\rho\ge R_1$, where $\partial_\sigma$ is a Killing field. The divergence of the current of $\Phi=\phi_lY_{lm}$ with $X$ is at most $C_\gamma$ times its density, which contains the derivatives along the spheres; so $C_\gamma$ does not depend on $l$. At $x=0$ the flux is $-\psi_\sigma^2$. At $\sigma=0$ restrict to $\rho\ge1.9$, and use Lemma~\ref{en}(d) for $0\le\sigma\le1$ ($\gt\in\cM$, by (\ref{join})). (b) (\ref{rpid}) and (\ref{Kid}) hold for $\rho\ge\rho_\gamma$ and every $m(u)$. The cut-offs produce at most $C(1+\ell)\int(\phi^2+|d\phi|^2)$ over a bounded region, during a bounded time; use (a). The right-hand side of (\ref{Kid}) and, for $l=1$, the missing part of $K_a$ are treated as in Lemma~\ref{com}. (c) At $\sigma=-T_0-1$ use the elliptic estimate in the proof of Lemma~\ref{stdec} on a ball that contains the past of the region in question; then local energy estimates for the derivatives of $\Phi$ on $\R^3$, finite speed and Sobolev's inequality. For $\sigma\ge0$ all causal curves leave through $\rho=1.9\,m$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{coll}}\label{sec:pcoll}
+\emph{Decomposition.} Put $t_1:=-T_0-2$. For $t_1\le\sigma\le-T_0$ $W=\Rr^{(t_1)}+\sum_i\Delta_{t_1-i}$ by Lemma~\ref{ground}. Let $W_1$ and $D_i$ be the solutions of the wave equation in both arguments that agree with $\Rr^{(t_1)}$ and $\Delta_{t_1-i}$ there. The part $\sigma\le-T_0$ of the spacetime contains the surfaces $t=\mathrm{const}$ of the star, and in $\sigma\ge s$ every past directed causal curve meets the slice $\sigma=s$, since $x=0$ is crossed only outwards. So $W=W_1+\sum_iD_i$ later, and the Hadamard property is preserved \cite{FNW,Ra}: (i).
+
+\emph{$W_1$ satisfies \textup{(S)}} in every bounded interval of $\sigma$, with constants $C_\gamma$ independent of $M$, by Lemma~\ref{comp} on a slab with regular centre up to $\sigma=0$, and on $\rho\ge1.9\,m$ after it, where all metrics $\gt$ are $C\eps$-close in $C^k$ to $g_1$ during a bounded time.
+
+\emph{$D_i$ satisfies the conditions of Proposition~\ref{SSS}.} We show it for one argument, a wave $\phi$ of angular momentum $l$ that is $C^k$ up to $x=0$ with norm $\le C_n(1+l)^{-n}$ at the time $t_1-i$; as in Section~\ref{sec:short} the arguments are treated one after the other. Leave out the factor $(1+l)^{-n}$ and write $T:=1+i+\sigma$.
+
+Energy, $\sigma\ge1$, $l\le l_M$. If $i\ge\sigma$, Lemma~\ref{stdec} gives $E(-T_0-1)\le C_l(1+i)^{-3+\dl}$, Lemma~\ref{thr}(a) and Lemma~\ref{en}(c) keep this: $E(\sigma)\le C_lT^{-3+\dl}$. If $i<\sigma$, the first inequality in (\ref{decay}) on the star and Lemma~\ref{thr}(b) give $\EE(1)\le C_l$ with the radius $\rho_\gamma$. With the radius $\rho_0$ of Lemma~\ref{wei} $\EE(1)$ contains in addition $\psi_x$, $\psi_{xx}$ in $\rho_0\le\rho\le\rho_\gamma$, which Lemma~\ref{thr}(c) bounds. So Lemma~\ref{dec}, \emph{with its own constants $\rho_0,c_1,M_0$, which do not depend on the collapse}, gives $E(\sigma)\le C_l\sigma^{-3+\dl}\le C_lT^{-3+\dl}$.
+
+Pointwise. By Lemma~\ref{thr}(c), applied with $E(\partial_\sigma^j\phi)(-T_0-1)\le C_l(1+i)^{-3+\dl}$, $|\phi|$ and $|d\phi|$ are at most $C_l(1+i)^{-\beta}$ for $\rho\le2\rho_\gamma$, $\sigma=1$. Start (\ref{near}) at $s=1$. As $e^{-c(\sigma-1)}(1+i)^{-\beta}$ and $\int_1^\sigma e^{-c(\sigma-s')}(1+i+s')^{-\beta}ds'$ are at most $CT^{-\beta}$, $|\phi|,|d\phi|\le C_lT^{-\beta}$ for $\rho\le2\rho_0$. For $\rho\ge\rho_0$ (\ref{hardy}) gives $\rho^{-1/2}|\psi|\le C_lT^{-\beta}$ and the first equation in (\ref{rays}), from $\rho_0$ outwards, the same for $|n\psi|$. For $\Ld\psi$ go back along the ingoing ray from $(\sigma,\rho)$. If it has $\rho'\ge\rho_\gamma$ at $\sigma'=1$, it stays in $\rho'\ge\rho_\gamma$ before, where the metric is Schwarzschild, and one follows it back to the time $t_1-i$: the proof of (\ref{p2}) gives $|\Ld\psi|\le C_l[\rho^{-1/2}T^{-\beta}+(\rho+T)^{-3/2}]$. If not, then $\rho$ and $\sigma$ are at most $C_\gamma$, one starts at $\sigma'=1$ with $C_l(1+i)^{-\beta}$, and the same bound holds. This is (1).
+
+For $l>l_M$ replace the decay on the slow part by the bounds without decay (Lemma~\ref{en}(c), Lemma~\ref{pt}). The quantities in (\ref{p1}) are then at most $C_l(1+i)^{-\beta}$. For $\Ld\psi$ the data at $\sigma'=1$ contain in addition $(\rho'+i)^{-3/2}$, and $\sup_{\rho\ge\rho_0}\rho^{1/2}(\rho+i)^{-3/2}\le C(1+i)^{-1}$. So all products are at most $C_l(1+i)^{-2}$: this is (2). So Proposition~\ref{SSS} applies with $S(W_1),S''\le C_\gamma$, and
+\begin{equation}\label{adcoll}
+\rho^2\bigl|\cT_{ab}[\gt,\Wt]-T_{m(\uh)ab}\bigr|\le C\eps+C_\gamma\,\sigma^{-2+\dl}\qquad(C\le\sigma\le\sigma_*).
+\end{equation}
+\emph{(ii)} For $\sigma\ge1$ $\gt$ is the metric (\ref{slow}). The proof of Theorem~\ref{main} in Section~\ref{sec:metric} applies word by word with (\ref{adcoll}) in place of (\ref{ad}).
+
+\emph{(iii)} First, $\rho^2|\cT_{ab}|\le C_\gamma$ at all times, in the frame, and $|\cT_{ab}|\le C_\gamma$ for bounded $\rho$. For $\sigma\le1$ use $W=\Rr^{(t)}+\sum_i\Delta_{t-i}$ with $t=\min(\sigma-1,t_1)$: the first part has a smooth part bounded in $C^k$, uniformly in time because of the shifts, and (\ref{impr}), (\ref{conf}) give the weight $\rho^{-2}$ (for $0\le\sigma\le1$ the terms with $m'$, $m''$ are $O(\eps)$, as in ``First term'' of Section~\ref{sec:adia}); for the sum use (\ref{cl}) and, for each argument, Lemma~\ref{stdec} on the star and Lemma~\ref{thr} with (\ref{hardy}), (\ref{rays}) during the collapse, as above. (The formula (\ref{conf}) is used only for the first part, never for $W$ as a whole.) For $1\le\sigma\le C$ use the bounds just proved, for $\sigma\ge C$ (\ref{adcoll}). By (\ref{scal}) the tensor with $\varrho=M$ is at most $C_\gamma M^{-4}\min(1,M^2/r^2)$. The change to $\varrho=1$ adds $O(\ln M)$ times $H^{(1)}$, $H^{(2)}$, and the equation contains $\alpha_iH^{(i)}$. For $\sigma\le0$ these tensors are $M^{-4}$ times bounded tensors of $\gamma$, which vanish where $\gamma$ is a vacuum metric, in particular for $\rho\ge R_1$. For $\sigma\ge0$ they have in addition a factor $\eps$ and the weights of Section~\ref{sec:metric}. Finally $G=8\pi T^{\rm cl}$ for $\sigma\le0$, and for $\sigma\ge0$ $M^2|G_{ab}[g]|=|G_{ab}[\gt]|\le C\eps\rho^{-2}$ (for $\frac12\le\sigma\le1$ the additional terms $k'(1-m_{\rm sol})$ and $k'\eps h$ are $O(\eps)$). This proves (\ref{collall}). \qed
+
+\subsection{The state after the collapse, and the energy that leaves}\label{sec:after}
+\begin{proposition}\label{Sprime}
+In the situation of Theorem~\ref{coll} the state satisfies \textup{(S$'$)}, with $W_1$ as in the decomposition above and $D=\sum_iD_i$. $S(W_1)$ and $S'(D)$ are at most $C_\gamma$, independent of $M$.
+\end{proposition}
+\begin{proof}
+$W_1$ was treated above. Let $\phi$ be a wave as in ``$D_i$ satisfies the conditions'', again without the factor $(1+l)^{-n}$. At $\sigma=1$ $|\phi|$ and $|d\phi|$ for $\rho\le2\rho_\gamma$ and $|n\psi|$ for $\rho\ge\rho_\gamma$ are at most $C_l(1+i)^{-\beta}$, by Lemma~\ref{thr}(c) and the first equation in (\ref{rays}). On the star $E_{1+\dl}(-T_0-1)\le C_l(1+i)^{-2+2\dl}$ by (\ref{decay}); (\ref{rpid}) with a cut-off carries this through the bounded time up to $\sigma=1$, and as in the proof of (\ref{p2}) $|\psi|\le C_l(1+i)^{-1+\dl}$ there; at an earlier time, $i'\le i$ after the start, $|\psi|\le C_l(1+i')^{-1+\dl}$. For $\rho\ge\rho_\gamma$ the ingoing ray, followed backwards from $\sigma=1$ to the start, stays in $\rho\ge\rho_\gamma$, and the second equation in (\ref{rays}) gives as in Lemma~\ref{stlem}
+\[
+\rho^{5/4}|\Ld\psi|\le C_l\,\rho^{5/4}\Bigl[(\rho+i)^{-2}+\int_0^{i+C_\gamma}(\rho+\tfrac13t')^{-2}(1+i+C_\gamma-t')^{-1+\dl}dt'\Bigr]\le C_l(1+i)^{-3/4+\dl};
+\]
+for $\rho_0\le\rho\le\rho_\gamma$ use Lemma~\ref{thr}(c). The largest of these bounds is $C_l(1+i)^{-3/4+\dl}$. So $|D_{i;lm,l'm'}|_{\circ,\circ}\le C_\gamma L^{-n}(1+i)^{-3/2+2\dl}$ for every $n$, with $C_\gamma$ depending on $n$, and the sums over $i$ and over the angular momenta converge.
+\end{proof}
+So Theorems \ref{adia} and \ref{main} for states with (S$'$) apply to the state after the collapse, and give (\ref{collest}) with $\sigma^{-5/4}$ in place of $\sigma^{-2+\dl}$. The way over Proposition~\ref{SSS} improves the exponent.
+
+\emph{Remark (formal).} The ground state of the star does not seem to satisfy (S) with all derivatives. For $l=0$ and one point near the centre an expansion at small frequencies gives for (\ref{gmode}) $\mathsf w_*=(\text{smooth})-\frac{3\rho'}\pi x^4\ln x+\dots$, to first order in $\rho'$, in units of $M$, while the logarithms with $x^2$ and $x^3$, which the outgoing part alone would have, are cancelled by the incoming part. We found the coefficient in two ways, but we have not estimated the exchange of the expansion with the integral over the frequencies. No proof here uses this remark; it is the reason why we do not claim (S) for the state after a collapse. In the classical theory such logarithms are known \cite{Keh}.
+
+\begin{proof}[Proof of Corollary~\ref{bal}]
+\emph{The limit exists.} For the part with (S) this follows from (\ref{impr}), (\ref{conf}); for each $D_i$ from (\ref{cl}), because $n\psi$ is continuous up to $x=0$ and $\rho^2(n\phi)^2\to(n\psi)^2$; and the sum over $i$ converges uniformly.
+
+\emph{The star at rest.} The state is invariant under time shifts and under $t\to-t$, so there is no flux: outside the star $T(n,n)=\frac14f^2T(\Ld,\Ld)$. As in the proof of Theorem~\ref{stat}, second part, (\ref{cl}), (\ref{impr}) and (\ref{conf}) give $T(\Ld,\Ld)=O(\rho^{-4})$. So $F=0$ for $u\le-T_0M$.
+
+\emph{The collapse and the first part of the transient.} For $-T_0\le\sigma\le C$ we have $\rho^2|\cT_{ab}|\le C_\gamma$ by the proof of (iii). So $|F|\le C_\gamma M^{-2}$ during a time $C_\gamma M$. In the same time $\mu$ changes by at most $CM\cdot M^{-2}$. Together this is at most $C_\gamma/M$.
+
+\emph{Afterwards.} For $\sigma\ge C$ take the component $(n,n)$ of (\ref{collest}), multiply it by $\frac12r^2$ and let $r\to\infty$ at fixed $u$. For the metric (\ref{vai}) $G(n,n)=-2r^{-2}d\mu/du$. The second term of (\ref{collest}) disappears in the limit, and the tensors $H^{(i)}$ are at most as large as the first term (Section~\ref{sec:metric}). Hence
+\[
+\Bigl|F+\frac{d\mu}{du}\Bigr|\le K\,\frac{1+\ln M}{M^4}+C_\gamma\,\frac{\sigma^{-2+\dl}}{M^2}\qquad(u=M\sigma).
+\]
+Integrate over $u$. The first term gives at most $K'(1+\ln M)/M$, because $u\le CM^3$; the second gives $C_\gamma M^{-1}\int_C^\infty\sigma^{-2+\dl}d\sigma\le C_\gamma/M$.
+\end{proof}
+
+\subsection{An example: a star whose support is switched off}\label{sec:ex}
+\emph{Matter.} We use matter with energy density $e$, no radial pressure, and a tangential pressure $P=\nu e$,
+\begin{equation}\label{matter}
+8\pi T^{\rm cl}_{ab}=8\pi e\,(u_au_b+\nu\,\Omega_{ab}),
+\end{equation}
+where $u$ is the velocity, $\Omega_{ab}$ the metric of the spheres, and $\nu$ a prescribed function. For $e\ge0$, $0\le\nu\le1$ it satisfies the dominant energy condition. At rest it is Einstein's model of a cluster of particles on circular orbits in all directions \cite{Ei}; for $\nu=0$ it is dust. Let $R$ label the shells, $\tau$ be their proper time, $r(\tau,R)$ the area radius, $\mathsf v:=\partial_\tau r$, $m(R)$ the mass inside the shell, which is constant in time because there is no radial pressure, and
+\begin{equation}\label{shell}
+\partial_\tau\mathsf v=\frac{2\nu\mathsf g^2}r-\frac{m}{r^2},\qquad \mathsf g:=\Bigl(1+\mathsf v^2-\frac{2m}r\Bigr)^{1/2},\qquad\partial_\tau\mathsf q=\frac{2\nu\,r_1}r,\quad r_1:=\partial_Rr+\mathsf q\,\mathsf v .
+\end{equation}
+\begin{lemma}\label{mat}
+Let $\nu(\tau,R)$, $m(R)$ be smooth, and let $r,\mathsf q$ solve (\ref{shell}) with $r,\mathsf g,r_1>0$. The metric
+\begin{equation}\label{gmat}
+\gamma=-(d\tau-\mathsf q\,dR)^2+\Bigl(\frac{r_1}{\mathsf g}\Bigr)^2dR^2+r^2d\Omega^2
+\end{equation}
+satisfies $G[\gamma]=8\pi T^{\rm cl}$ with $u=\partial_\tau$ and $4\pi e=m'(R)/(r^2r_1)$.
+\end{lemma}
+\begin{proof}
+$u=\partial_\tau$ is a unit vector, and $\mathsf n:=(\mathsf g/r_1)(\partial_R+\mathsf q\partial_\tau)$ is a unit vector orthogonal to it. $u(r)=\mathsf v$, $\mathsf n(r)=\mathsf g$, so $|\nabla r|^2=\mathsf g^2-\mathsf v^2=1-2m/r$. From $u_\flat=-(d\tau-\mathsf q\,dR)$ we get $\nabla_uu=a\,\mathsf n$ with $a=\mathsf g\,\partial_\tau\mathsf q/r_1=2\nu\mathsf g/r$, and $\nabla_u\mathsf n=a\,u$. From (\ref{shell}) and $\partial_\tau m=0$: $\partial_\tau\mathsf g=2\nu\mathsf g\mathsf v/r=a\mathsf v$. Hence
+\[
+\nabla\nabla r(u,\mathsf n)=u(\mathsf n(r))-(\nabla_u\mathsf n)(r)=\partial_\tau\mathsf g-a\mathsf v=0,\qquad
+\nabla\nabla r(u,u)=\partial_\tau\mathsf v-a\,\mathsf g=-\frac m{r^2} .
+\]
+In spherical symmetry the components of the Einstein tensor in the plane of $u$, $\mathsf n$ are $G_{ab}=-\frac2r\nabla_a\nabla_br+q_{ab}(\frac2r\Box_qr-\frac{2m}{r^3})$, $q$ the two-dimensional metric. So $G(u,\mathsf n)=0$, $G(\mathsf n,\mathsf n)=-\frac2r\nabla\nabla r(u,u)-\frac{2m}{r^3}=0$, and $G(u,u)=\frac{2m}{r^3}-\frac2r\nabla\nabla r(\mathsf n,\mathsf n)$. The last is $\frac2{r^2\mathsf g}\,\mathsf n(m)$: with $\nabla_{\mathsf n}\mathsf n=k'u$, $\nabla_{\mathsf n}u=k'\mathsf n$ one has $\mathsf n(\mathsf g)=\nabla\nabla r(\mathsf n,\mathsf n)+k'\mathsf v$, $\mathsf n(\mathsf v)=k'\mathsf g$, and the derivative of $m=\frac r2(1+\mathsf v^2-\mathsf g^2)$ is $\mathsf n(m)=\frac{m\mathsf g}r-r\mathsf g\nabla\nabla r(\mathsf n,\mathsf n)$. As $\mathsf n(m)=\mathsf g\,m'(R)/r_1$, $G(u,u)=8\pi e$ with the stated $e$. The tangential part follows from $\nabla^aG_{ab}=0$ in the direction $\mathsf n$: $e\,a=2P\,\mathsf n(r)/r$, that is $P=\nu e$.
+\end{proof}
+\emph{The star.} Let $\Rs\ge4$ and let $e_0(R)\ge0$ be a smooth non-increasing function that is constant for $R\le\Rs-d$ and $0$ for $R\ge\Rs$, with $4\pi\int e_0R^2dR=1$. So $m(R)=4\pi\int_0^Re_0R'^2dR'$ is $1$ for $R\ge\Rs$. Put
+\begin{equation}\label{nu}
+\nu(\tau,R):=\nu_0(R)\,\chi(\tau),\qquad\nu_0:=\frac{m}{2(R-2m)},\qquad\chi=1\ (\tau\le0),\quad\chi=0\ (\tau\ge\tau_1),\quad0\le\chi\le1 .
+\end{equation}
+At $\tau=0$ let $r=R$, $\mathsf v=0$, $\mathsf q=0$. For $\tau\le0$ the solution of (\ref{shell}) is $r=R$, $\mathsf v=0$, $\mathsf g^2=1-2m/R$, $\mathsf q=2\nu_0\tau/R$, that is the static metric (\ref{starm}) with $\tau=\mathsf N(\rho)\,t$,
+\[
+\mathsf A^{-2}=1-\frac{2m}\rho,\qquad\rho\,\frac{\mathsf N'}{\mathsf N}=2\nu_0=\frac m{\rho-2m} .
+\]
+(\ref{untr}) holds if $3m<\rho$ everywhere. Now $m/R$ is increasing for $R\le\Rs-d$ and at most $1/(\Rs-d)$ after that, so this is true for $d<1$. Then $\nu_0<\frac12$: $0\le P\le\frac12e$, at all times.
+\begin{proposition}\label{example}
+If $d$ and then $\tau_1$ are small enough, there is a collapse metric $\gamma$ (in the sense of Section~\ref{sec:collst}) that is (\ref{gmat}) in the matter. Outside the matter it is the Schwarzschild metric of mass $1$ at all times. $T^{\rm cl}$ satisfies the dominant energy condition everywhere.
+\end{proposition}
+\begin{proof}
+\emph{Regular centre.} $m=R^3\mu(R)$ and $\nu_0=R^2\nu_*(R)$ with $\mu,\nu_*$ smooth and even. With $r=R\alpha$, (\ref{shell}) is a system for $\alpha$, $\partial_\tau\alpha$, $\mathsf q/R$ whose coefficients are smooth functions of $R^2$. So $r/R$, $\mathsf q/R$, $\mathsf g$ are smooth and even in $R$, $\mathsf g=1+O(R^2)$, $r_1=\alpha+O(R^2)$, and (\ref{gmat}) is smooth at $R=0$ as long as $\alpha>0$.
+
+\emph{The limit $\tau_1\to0$.} $\nu$ is bounded, with all derivatives with respect to $R$, and acts only during the time $\tau_1$. So for $\tau_1\to0$ $r,\mathsf v,\mathsf q$ converge, with all derivatives in $R$, uniformly on compact sets of $(\tau,R)$ on which the limit is regular, to the solution with $\nu=0$ for $\tau>0$: dust that falls from rest,
+\begin{equation}\label{dust}
+\mathsf q=0,\qquad r=R\,\mathsf F(\theta),\quad\theta=\om_R\,\tau,\quad\om_R:=\Bigl(\frac{2m(R)}{R^3}\Bigr)^{1/2},\qquad\mathsf F'^2=\frac1{\mathsf F}-1,\quad\mathsf F(0)=1,\ \mathsf F'\le0 .
+\end{equation}
+$\mathsf F$ is a cycloid that reaches $0$ at $\theta=\frac\pi2$. $\om_R$ does not increase with $R$, because $e_0$ does not. So
+\[
+\partial_Rr=\mathsf F+\frac{R\,\om_R'}{\om_R}\,\theta\,\mathsf F'(\theta)\ \ge\ \mathsf F>0\qquad\text{for }0\le\theta<\tfrac\pi2:
+\]
+shells do not cross. $\mathsf g=(1-2m/R)^{1/2}>0$.
+
+\emph{Outside.} For $R\ge\Rs$ $e=0$, and by Birkhoff's theorem (\ref{gmat}) is a part of the extended Schwarzschild spacetime of mass $1$. Take the shells $R\le R_2$ with a fixed $R_2>\Rs$ close to $\Rs$ and continue the metric beyond the shell $R_2$ by the Schwarzschild metric. There let $\sigma=u+k_1(\rho)$ be the function (\ref{km}). By (\ref{km}) and the formulas after it, valid for all $\rho>0$, the inverse metric has $\gamma^{\sigma\sigma}=-\eta<0$: it is a smooth time function on the whole vacuum region, also behind the horizon. Choose the origin of $u$ such that the shell $R_2$ crosses $\rho=1.9$ at $\sigma=-1$. Every ingoing causal curve has $-d\rho/d\sigma\le(1+\xi)/\eta=\rho/(2(\rho+2))<\frac14$ for $\rho\le1.9$, so at $\sigma=0$ this shell is still at $\rho>1.65$.
+
+\emph{The slices inside.} Let $\bar\tau(\tau,R)$ be constant on the curves orthogonal to $u$ and equal to $\tau$ at $R=R_2$; it is a smooth time function in the matter, with $\bar\tau=\tau$ in the limit (\ref{dust}). In coordinates $(\bar\tau,R)$ $\gamma=-e^{2\varphi}d\bar\tau^2+(r_1/\mathsf g)^2dR^2+r^2d\Omega^2$. Let $j(R)$ be smooth, $j=R$ for $R$ near $R_2$ and beyond, $j=R_0=\mathrm{const}\in(\Rs,R_2)$ for $R\le\Rs$, $0\le j'\le1$, and put
+\[
+\sigma(\bar\tau,R):=\sigma_{\rm ext}(\bar\tau,j(R))\qquad(R\le R_2),
+\]
+where $\sigma_{\rm ext}$ is the function just described in $\Rs\le R\le R_2$. For $R\le\Rs$ $\sigma$ is an increasing function of $\bar\tau$ alone. For $\Rs\le R\le R_2$ $d\sigma$ is timelike, if $R_2-\Rs$ is small: this is the inequality $|\partial_R\sigma_{\rm ext}|\,\mathsf g/r_1<e^{-\varphi}\partial_{\bar\tau}\sigma_{\rm ext}$ at the point $(\bar\tau,j(R))$, which is strict and uniform (the static phase is invariant under shifts, the rest is compact; in this region $m=1$, and nothing depends on $d$), and the coefficients at $(\bar\tau,R)$ and $(\bar\tau,j(R))$ differ by $O(R_2-\Rs)$. In the static phase $\sigma=t-\mathsf h(\rho)$. So (a) and (b) hold, with $T_0$ so large that $\sigma\le-T_0$ implies $\tau\le0$ in $R\le R_2$.
+
+\emph{The matter is inside, and the centre is still regular.} Let $\bar\tau_0$ be the time of the shell $R_0$ at $\sigma=0$. In the limit (\ref{dust}), and for $R_2-\Rs$ small, the shell $R_0$ has $r>1.6$ then: $\om_{R_0}\bar\tau_0\le\theta_0$ with $\mathsf F(\theta_0)=1.6/R_0$, and $\theta_0<\frac\pi2$ depends on $R_0$ only. For $R\le\Rs$ we have $\om_R\bar\tau_0\le\theta_0\,\om_0/\om_{R_0}$, where $\om_0$ belongs to $R=0$. $(\om_0/\om_{R_0})^2$ is the central density divided by the mean density inside $R_0$, at most $(R_0/(\Rs-d))^3$; this tends to $1$ for $d\to0$, $R_2\to\Rs$. So $\om_R\bar\tau_0<\frac\pi2$ for all $R$ if $d$ and $R_2-\Rs$ are small: up to $\sigma=0$ all shells have $r>0$. By the convergence for $\tau_1\to0$ this, $r_1>0$ and the inequality for $d\sigma$ remain true for small $\tau_1$.
+
+\emph{The matter is inside $\rho=1.9$ for $-1\le\sigma\le0$.} Let a point $(\bar\tau,R)$, $R\le R_2$, have $\sigma=s\in[-1,0]$, and suppose $r>1.9$ there. At fixed $\bar\tau$ $r$ increases with $R$, because $r_1>0$, and $j(R)\ge R$. So the point $(\bar\tau,j(R))$ has $r>1.9$ too. It lies in the vacuum on the slice $\sigma_{\rm ext}=s$, not outside the shell $R_2$. On this slice $\rho$ is a coordinate, and the shell $R_2$ crosses it at a radius $\le1.9$; so $r\le1.9$ at the point, a contradiction. Hence for $-1\le\sigma\le0$ the part $\rho\ge1.9$ is vacuum with the slices of $g_1$: (c).
+\end{proof}
+For $\Rs=10$ one has $\theta_0/(\pi/2)=0.97$, and the layer in which the density falls to zero has to be thinner than about two percent of the radius; this only comes from our choice of simple slices.
+
+\emph{What the example is not.} The switching (\ref{nu}) is prescribed. $T^{\rm cl}$ is conserved and satisfies the dominant energy condition, but no equation of motion makes the support disappear; matter that obeys a deterministic equation and is exactly static before some time remains static. An unstable star that begins to fall infinitely slowly in the infinite past is not covered by Theorem~\ref{coll}.
+
+\subsection{Which stars are allowed}\label{sec:which}
+For a static metric (\ref{starm}) with radial pressure $p$ (the tangential pressure may be different) $\rho\,\mathsf N'/\mathsf N=(m+4\pi\rho^3p)/(\rho-2m)$. So (\ref{untr}) is $3m+4\pi\rho^3p<\rho$, and this is (\ref{crit}). Two sufficient conditions, if the density does not increase outwards: $p\le\bar e/3$ and $m/\rho<\frac14$ at all radii; or $p\le\bar e$ (this follows from $p\le e$) and $m/\rho<\frac16$ at all radii. In both cases one may use $m(\rho)/\rho\le(M/R)\,q^{1/3}$, where $R$ is the radius of the star and $q$ its central density divided by its mean density: $m(\rho)$ is at most $M$ and at most $\frac{4\pi}3\rho^3$ times the central density. For a star of constant density the condition is exactly $R>3M$.
+
+\emph{Numbers for models of stars} (spherical, not rotating, without temperature; orientation, not part of a proof; $GM_\odot/c^2=1.477$ km). \emph{A model of the Sun:} $M/R=2.1\cdot10^{-6}$, $q\approx106$, so $m/\rho\le1.0\cdot10^{-5}$. \emph{Models of white dwarfs:} $M/R$ is about $10^{-4}$ for $0.6\,M_\odot$ and $8800$ km, about $2.7\cdot10^{-4}$ for the values of Sirius B and about $10^{-3}$ for the heaviest ones; with $q\le55$ (the polytrope of index $3$ has $54.2$) $m/\rho\le4\cdot10^{-3}$. All this is far below $\frac16$. \emph{Models of neutron stars:} for $1.4\,M_\odot$ and $12$ km $M/R=0.17$, $R=5.8M$; with $q\le3$ and $p\le\bar e/3$ one has $m/\rho<\frac14$, and the condition holds. For a finer test take the exact solution of Tolman \cite{Tol} (his number VII), $e\propto1-(\rho/R)^2$, which is often used as a model: the maximum over $\rho$ of $3(m/\rho)(1+p/\bar e)$, which has to be less than $1$, is $0.53$, $0.63$, $0.79$, $0.86$ for $M/R=0.17$, $0.20$, $0.25$, $0.27$, that is $R/M=5.9$, $5.0$, $4.0$, $3.7$ (floating point). For comparison, the measured values $2.07\,M_\odot$ and $12.4^{+1.3}_{-1.0}$ km of the heavy neutron star PSR J0740+6620 \cite{Ril} give $R/M\approx4.05$, at the lower end $3.7$.
+
+So the spherical, non-rotating models of the Sun, of white dwarfs and of neutron stars considered here satisfy (\ref{untr}); for a given equation of state it has to be checked by (\ref{crit}). Excluded is every star with a circular light ray: all with $R\le3M$, and also larger ones with a very dense core. These numbers concern the condition (\ref{untr}) only. They do not say that Theorem~\ref{coll} applies to a star in nature: such stars rotate, are warm and are not surrounded by a vacuum, we do not know $M_0$ and $C_\gamma$, and a collapse that satisfies the dominant energy condition was constructed only for the matter of Section~\ref{sec:ex}.
+
+\emph{Smoothing.} Theorem~\ref{coll} needs a smooth metric. A density that jumps, at a surface or a phase boundary, or that vanishes with a finite power at the surface, has to be smoothed on some length. This does no harm to (\ref{untr}). Let $e\ge0$ be bounded and zero for $\rho\ge R$, $p\ge0$ the isotropic pressure in hydrostatic equilibrium, $p(R)=0$, and let (\ref{crit}) be true. Take smooth $e_{(d)}\ge0$, functions of $\rho^2$ near the centre, zero for $\rho\ge R$, bounded uniformly, with $\int_0^R|e_{(d)}-e|d\rho\to0$ for $d\to0$, let $m_{(d)}$ be the mass that belongs to $e_{(d)}$, and solve
+\[
+p_{(d)}'=-\frac{(e_{(d)}+p_{(d)})(m_{(d)}+4\pi\rho^3p_{(d)})}{\rho\,(\rho-2m_{(d)})}
+\]
+inwards from $p_{(d)}(R)=0$. As $m_{(d)}\le C\rho^3$ and $|m_{(d)}-m|\le4\pi\rho^2\int_0^R|e_{(d)}-e|d\rho'$, the right-hand side is regular at the centre, and $m_{(d)}/\rho$ and $p_{(d)}$ converge uniformly to $m/\rho$ and $p$. $p_{(d)}$ is smooth, also at $\rho=R$, where it joins to $0$, and at the centre, where it is a smooth function of $\rho^2$. The continuous function $3m/\rho+4\pi\rho^2p$ is $0$ at the centre, less than $1$ everywhere, and decreasing for $\rho\ge R$; so its maximum is less than $1$, and (\ref{crit}) holds for small $d$. A small change of the scale makes the mass equal to $1$ again and does not touch (\ref{crit}). But $C_\gamma$ grows when the length of the smoothing decreases. It also grows with $\Rs$ and with the duration $T_0$ of the collapse in units of $M$ (free fall: $\Rs^{3/2}$). It is not computed.
+
 \section{Limits of the statement}\label{sec:limits}
 \subsection{Radiation from far away}\label{sec:in}
-That a condition at infinity is needed is seen on the static metric: thermal radiation of the temperature of the hole that comes in from infinity gives the Hartle--Hawking state, which is Hadamard and has no net flux. Then $\Wh$ is not regular at $x=0$. On the metric (\ref{slow}) take a state with (S) and add to its two-point function a smooth positive bisolution, a steady stream of classical waves that come in from far away until the time $\sigma_*$, of any strength that does not depend on $M$ in units of $M$. This is again a Hadamard state, but now (\ref{sce}) fails by an amount of the size of its source. For such states $S(W)$ is as large as a high power of $\sigma_*$, and the last term of (\ref{mainest}) is not small. In general the rate is fixed by the difference of what goes out and what comes in. (S) is a condition on one slice that reaches future null infinity. The spacetime of the theorem has no past null infinity and no spatial infinity, so (S) stands in for the condition that nothing comes in later.
+That a condition at infinity is needed is seen on the static metric: thermal radiation of the temperature of the hole that comes in from infinity gives the Hartle--Hawking state, which is Hadamard and has no net flux. Then $\Wh$ is not regular at $x=0$. On the metric (\ref{slow}) take a state with (S) and add to its two-point function a smooth positive bisolution, a steady stream of classical waves that come in from far away until the time $\sigma_*$, of any strength that does not depend on $M$ in units of $M$. This is again a Hadamard state, but now (\ref{sce}) fails by an amount of the size of its source. For such states $S(W)$ is as large as a high power of $\sigma_*$, and the last term of (\ref{mainest}) is not small. In general the rate is fixed by the difference of what goes out and what comes in. (S) is a condition on one slice that reaches future null infinity. The spacetime of Theorem~\ref{main} has no past null infinity and no spatial infinity, so (S) stands in for the condition that nothing comes in later. In Theorem~\ref{coll} there is a past null infinity, that of the star at rest, and the condition is contained in the words ``ground state'': the field is in its vacuum there at all advanced times, also at those that are later than the collapse. A state that agrees with it at early advanced times, but contains radiation that comes in later, is not covered.
 
-\subsection{Collapse}\label{sec:coll}
-The state of a field after a real collapse is not shown to satisfy (S$'$). For this one has to show that its difference to one state with (S) is bounded in the norm $|\cdot|_{\circ,\circ}$ with powers of $l$, that is mainly a bound for $\rho^{5/4}|\Ld\psi|$ on one slice. We expect this for a thin shell, but have no proof. Results on a fixed metric point in this direction \cite{SAF,Wi,GMS}. So the theorem is not a statement about holes that form by collapse.
+\subsection{Other collapses}\label{sec:coll}
+Theorem~\ref{coll} is about a star that is exactly at rest before some time, with smooth matter and with a constant mass outside until the hole has formed. (1) \emph{A star that begins to fall infinitely slowly in the infinite past.} We expect that a deviation from rest that is integrable in time does no harm; this is not proved. (2) \emph{Matter or a pulse of light that comes in from infinity.} Then there is no star at rest in the past, and the slices cross the matter. We do not know whether the bounds with all powers of $l$ that we use on one slice hold there. (3) \emph{A thin shell, or a jump of the density.} The metric is not smooth, and all constants $C_\gamma$ grow without bound when the smoothing is removed. For shells of light there are results on a fixed metric \cite{SAF2,SACF,OZ,Wi}. (4) \emph{Stars with a circular light ray.} Near a stable one waves leave only after a time that grows exponentially with $l$; our estimates allow the loss of a power of $l$ only. (5) \emph{Matter that radiates while it falls.} The mass outside would then change during the collapse.
 
 \subsection{Small \texorpdfstring{$\vt$}{theta}, and the static remainder}
 As proved the estimates are not uniform for $\vt\to0$; Lemma~\ref{en} contains $\exp(C\int\eps\,d\sigma)$ with a constant that depends on $\vt$. The exterior is an exact Vaidya metric at all scales, and it may be possible to go down to a mass that does not depend on $M$; this is open.
@@ -667,29 +1026,40 @@ The second term in (\ref{mainest}) is the polarisation of the vacuum far from th
 In \cite{S} it is proved, for $\Lambda=0$, that an exact solution that stays close to a Schwarzschild metric of mass $\mu$ loses mass, after a delay and in the mean over a time of order $\mu$, at least at $1-d$ times the rate $\lH/\mu^2$, up to $8/d$ times the energy that falls in through a large sphere, in \emph{every} Hadamard state, for every $d>0$. Here the rate is $\lH/\mu^2$, and the energy that falls in through the sphere $r=\rho\mu$ is, after the transient, $O(\rho^{-2})$ times the energy that goes out, by (\ref{far}); the two statements agree. They complement each other: there the solution is exact, but it is studied on a time window or with a condition on what falls in, and only a bound for the mass is proved; here the solution is approximate, but the whole time from $M$ to $\vt M$ and all radii up to null infinity are covered. The time for the fall, $(\mu_0^3-\mu_1^3)/(3\lH)$, is the limit of the upper bound in \cite{S} for $d\to0$.
 
 \subsection{Not shown here}
-(1) An exact solution near the approximate one, or its stability. (2) The state after a collapse. (3) Uniformity for $\vt\to0$, and the values of $K$, $C_0$, $M_0$. (4) The next orders in $1/\mu^2$. (5) Light, spin one half, gravitons, rotation. The proofs for $l\ge1$ do not use $l=0$, so light looks accessible; we have not done it.
+(1) An exact solution near the approximate one, or its stability. (2) A collapse that is a solution, for a matter model with its own equation of motion, and the local equation during the collapse and the transient. (3) Uniformity for $\vt\to0$, and the values of $K$, $C_0$, $M_0$. (4) The next orders in $1/\mu^2$. (5) Light, spin one half, gravitons, rotation. The proofs for $l\ge1$ do not use $l=0$, so light looks accessible; we have not done it.
 
 \section{Numbers and programs}\label{sec:num}
-The proofs are by hand and do not use a computer. Three programs accompany the paper.
+The proofs are by hand and do not use a computer. Five programs accompany the paper.
 
 \texttt{identities.py} checks by exact computer algebra: the slices (\ref{km}), (\ref{gm}); the identity (\ref{bulk}) and the first formula of (\ref{Jr}); (\ref{rpid}) and (\ref{Kid}) with their densities, for an arbitrary function $m(u)$; the equations (\ref{w1}) to (\ref{w3}), (\ref{rays}), the transport of $q_1,q_2$; the source $S_0$ in (\ref{S0}); the two multipliers in Lemma~\ref{mor} and the zeros of the cubic; (\ref{Gsr}), the Einstein tensors of (\ref{vai}) and of the static metric in (\ref{quad}), and (\ref{hh}); (\ref{cons}) and the sphere part of $\widetilde\Theta$. For the conformal change (\ref{conf}) it checks, for the metric (\ref{gh}) with arbitrary $m(u)$, that the difference of the two tensors has the trace and the divergence that the trace anomaly and conservation require, and it checks (\ref{tau}). This leaves open only a conserved local tensor without trace, that is a multiple of the Bach tensor, which would not matter in the proof.
 
 \texttt{flux.py} computes $\lH$ from (\ref{flux}) in floating point arithmetic, without error bounds: $7.4387\cdot10^{-5}$, of which $90.1$ percent come from $l=0$ and $9.7$ percent from $l=1$. The estimated relative error is below $10^{-5}$. It also computes the coefficient of the formal expansion at the end of Section~\ref{sec:flux}: $T_m(\Ld,\Ld)/T_m(n,n)\approx131\,(m/\rho)^2$. The infalling part $\frac14f^2T_m(\Ld,\Ld)$ is then $4.45$ percent of the outgoing one at $\rho=25m$ and $0.32$ percent at $\rho=100m$. In \cite{S} the numbers $4.5$ and $0.32$ percent were found from the modes at these radii.
 
+\texttt{model\_exact.py} tests Lemma~\ref{mat} in exact rational arithmetic: for functions $\nu(\tau,R)$, $m(R)$ and initial values with random rational coefficients it solves (\ref{shell}) as a power series, computes the Einstein tensor of (\ref{gmat}) at a point from the Christoffel symbols in four dimensions, and compares it with $8\pi e\,(u_au_b+\nu\,\Omega_{ab})$. The five components agree exactly. With a wrong factor in the equation for $\mathsf q$ they do not.
+
+\texttt{stars.py} computes, in floating point arithmetic without error bounds, the numbers for Tolman's solution in Section~\ref{sec:which}, the limit $R=3M$ for constant density, and the numbers for the example with $\Rs=10$.
+
 \texttt{waves.py} solves the wave equation for one $l$ on the slices used here up to $x=0$, for a constant mass and for a mass that falls from $1$ to $\frac34$. Between $\sigma=100$ and $200$ the exponents of $E$, $n\psi$ and $\psi$ at null infinity are about $-3.09$, $-2.14$, $-1.06$ for $l=0$, for both masses; for $l=1$ they are $-4.6$, $-2.7$, $-1.9$ for the constant mass and $-4.8$, $-2.5$, $-2.0$ for the falling one. Proved for every $l$ are $-3$, $-\frac32$, $-1$ (up to any $\dl>0$). For $l=0$ the quantity $\psi_x$ at $x=0$ stays constant, and $\sigma\psi$ tends to twice its size: $-3$ is the true exponent. It also tests Lemma~\ref{resp}: the response to a small step of the mass stays regular at infinity, while $\psi_{xx}$ of the wave itself grows with its age. All programs contain controls, that is wrong statements that must fail.
 
 \section{Search, status}\label{sec:search}
-\emph{Search.} On 30 December 2026 we looked through these lists of INSPIRE by title, and read the abstracts, or the papers, of what was close: the 59 papers that cite Massar \cite{Mas} and the 25 that cite \cite{APT}; the latest 75 papers that cite \cite{DMP}; titles with ``Unruh state'' (since 2024), ``Vaidya'' (since 2025), ``evaporating'' with ``black'' (since March 2025), tails and late-time decay (since 2023); titles with ``black hole'' and evaporation, back-reaction or ``semiclassical'' since September 2026, or with ``adiabatic'', ``quasi-stationary'', ``quasi-static''; waves on Vaidya and dynamical black holes since 2015; titles with ``Hawking radiation'', ``Unruh'', ``evaporating'', ``Hadamard state'' since November 2026. In the public repository \texttt{physics-commons}: a list of 11272 problems by subject words, and the titles of the issues with the words ``Hawking'' (the first 40), ``evaporation'' and ``adiabatic'' (all). Problem PC-3484 there asks in general for a controlled back-reaction of a free scalar field in four dimensions; the solutions posted there were not read. The searches for \cite{dS} and \cite{S}, of the same day, are described there. DataCite, which contains Zenodo records, did not answer on this day; the list named in \cite{S} was read. Not searched: HAL, OSF, hexagonmath.org, zbMATH, theses, books. We read \cite{Mas,RM} in full and parts of \cite{APT,GMS,Wi,MV,Al}. So the search is limited, and nothing is said about priority.
+\emph{Search.} On 30 December 2026 we looked through these lists of INSPIRE by title, and read the abstracts, or the papers, of what was close. \emph{For the slow evaporation:} the 59 papers that cite Massar \cite{Mas} and the 25 that cite \cite{APT}; the latest 75 papers that cite \cite{DMP}; titles with ``Unruh state'' (since 2024), ``Vaidya'' (since 2025), ``evaporating'' with ``black'' (since March 2025), tails and late-time decay (since 2023); titles with ``black hole'' and evaporation, back-reaction or ``semiclassical'' since September 2026, or with ``adiabatic'', ``quasi-stationary'', ``quasi-static''; waves on Vaidya and dynamical black holes since 2015; titles with ``Hawking radiation'', ``Unruh'', ``evaporating'', ``Hadamard state'' since November 2026. \emph{For the collapse:} the 64 papers since December 2024 that cite at least one of \cite{FH,Ba,Hae,Alf,Alf0,SAF,SACF,SAF2,OZ,Wi,JV,GHV,Mas,APT}; the 26 papers since then that cite \cite{DMP} or \cite{DK}; 34 titles since then with collapse, star or formation together with ``semiclassical'', evaporation, back-reaction, ``Hawking'', ``Unruh'', ``Hadamard'', vacuum polarisation or quantum field; titles since 2020 with collapse and vacuum, Hadamard, Unruh or quantum field. In the public repository \texttt{physics-commons}: a list of 11272 problems by subject words, the titles of the issues with the words ``Hawking'' (the first 40), ``evaporation'', ``adiabatic'' and ``collapse'' (all). Problem PC-3484 there asks in general for a controlled back-reaction of a free scalar field in four dimensions; the solution posted there is, by its summary, for weak fields and a finite time. In none of these lists did we find, by title or abstract, an error bound for the semiclassical equation around an evaporating hole, with or without a collapse. The searches for \cite{dS} and \cite{S}, of the same day, are described there. DataCite, which contains Zenodo records, did not answer on this day; the list named in \cite{S} was read. Not searched: HAL, OSF, hexagonmath.org, zbMATH, theses, books. We read \cite{Mas,RM} in full and parts of \cite{APT,GMS,Wi,MV,Al}. So the search is limited, and nothing is said about priority.
+
+\emph{Changes.} Version 1.0 (30 December 2026) had the title ``Slow evaporation of a black hole in asymptotically flat space: approximate solutions of the semiclassical Einstein equation up to null infinity''. It contained Theorems \ref{stat}, \ref{adia}, \ref{main} and Proposition~\ref{forced}, which are unchanged. New in version 2.0 are Sections~\ref{sec:collst} and \ref{sec:collapse}, that is Theorem~\ref{coll} on the collapse and what belongs to it; the introduction, the limits and the literature were rewritten.
 
 \emph{Status.} This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant. AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content.
 
 \begin{thebibliography}{99}\setlength{\itemsep}{1pt}\small
 \bibitem{APT} S.~Abdolrahimi, D.~N.~Page, C.~Tzounis, Ingoing Eddington--Finkelstein metric of an evaporating black hole, Phys.\ Rev.\ D 100 (2019) 124038, arXiv:1607.05280.
+\bibitem{Alf0} F.~Alford, The scattering map on Oppenheimer--Snyder space-time, Ann.\ Henri Poincar\'e 21 (2020) 2031, arXiv:1910.02752.
+\bibitem{Alf} F.~Alford, A rigorous study of Hawking radiation on collapsing charged spherically symmetric spacetimes, J.\ Math.\ Phys.\ 67 (2026) 032503, arXiv:2309.03022.
 \bibitem{Al} F.~D.~Alves, A generalization of the Fredenhagen--Haag derivation of Hawking radiation for a class of Vaidya space-times, arXiv:2608.03066.
 \bibitem{AAG} Y.~Angelopoulos, S.~Aretakis, D.~Gajic, A vector field approach to almost-sharp decay for the wave equation on spherically symmetric, stationary spacetimes, arXiv:1612.01565; Late-time asymptotics for the wave equation on spherically symmetric, stationary spacetimes, Adv.\ Math.\ 323 (2018) 529, arXiv:1612.01566.
+\bibitem{ABOP} J.~Arrechea, C.~Breen, A.~Ottewill, L.~Pisani, P.~Taylor, Vacuum polarization and renormalized stress-energy tensor of spherical thin shells, Phys.\ Rev.\ D 114 (2026) 085016, arXiv:2607.07583.
+\bibitem{Ba} A.~Bachelot, The Hawking effect, Ann.\ Inst.\ H.\ Poincar\'e Phys.\ Th\'eor.\ 70 (1999) 41.
 \bibitem{Balb} R.~Balbinot, Hawking radiation and the back reaction --- a first approach, Class.\ Quantum Grav.\ 1 (1984) 573.
 \bibitem{BLSV} C.~Barcel\'o, S.~Liberati, S.~Sonego, M.~Visser, Minimal conditions for the existence of a Hawking-like flux, Phys.\ Rev.\ D 83 (2011) 041501, arXiv:1011.5593.
 \bibitem{Bar} J.~M.~Bardeen, Black holes do evaporate thermally, Phys.\ Rev.\ Lett.\ 46 (1981) 382.
+\bibitem{BHS} V.~Boyanov, D.~Hilditch, A.~Semi\~ao, Semiclassical evolution of a dynamically formed spherical black hole with an inner horizon, Class.\ Quantum Grav.\ 43 (2026) 025007, arXiv:2506.04845.
 \bibitem{BMPS} R.~Brout, S.~Massar, R.~Parentani, Ph.~Spindel, A primer for black hole quantum physics, Phys.\ Rep.\ 260 (1995) 329, arXiv:0710.4345.
 \bibitem{BO} M.~R.~Brown, A.~C.~Ottewill, Effective actions and conformal transformations, Phys.\ Rev.\ D 31 (1985) 2514.
 \bibitem{Can} P.~Candelas, Vacuum polarization in Schwarzschild spacetime, Phys.\ Rev.\ D 21 (1980) 2185.
@@ -699,31 +1069,49 @@ The proofs are by hand and do not use a computer. Three programs accompany the p
 \bibitem{Cou} A.~Coudray, Peeling-off behavior of wave equation in the Vaidya spacetime, J.\ Hyperbolic Differ.\ Equ.\ 20 (2023) 387, arXiv:2205.10229; Conformal scattering of the wave equation in the Vaidya spacetime, Rev.\ Math.\ Phys.\ 38 (2026) 2550035, arXiv:2405.08659.
 \bibitem{DR} M.~Dafermos, I.~Rodnianski, A new physical-space approach to decay for the wave equation with applications to black hole spacetimes, arXiv:0910.4957.
 \bibitem{DMP} C.~Dappiaggi, V.~Moretti, N.~Pinamonti, Rigorous construction and Hadamard property of the Unruh state in Schwarzschild spacetime, Adv.\ Theor.\ Math.\ Phys.\ 15 (2011) 355, arXiv:0907.1034.
+\bibitem{dR} A.~del R\'io, The backreaction problem for black holes in semiclassical gravity, Gen.\ Relativ.\ Gravit.\ 57 (2025) 30.
 \bibitem{RM} A.~del R\'io, F.~J.~Mara\~n\'on-Gonz\'alez, Black-hole evaporation from the semiclassical Einstein equations in 3+1 dimensions, arXiv:2607.11737.
+\bibitem{DK} J.~Dimock, B.~S.~Kay, Classical and quantum scattering theory for linear scalar fields on the Schwarzschild metric, I, Ann.\ Phys.\ 175 (1987) 366; II, J.\ Math.\ Phys.\ 27 (1986) 2520.
+\bibitem{Ei} A.~Einstein, On a stationary system with spherical symmetry consisting of many gravitating masses, Ann.\ Math.\ 40 (1939) 922.
 \bibitem{FH} K.~Fredenhagen, R.~Haag, On the derivation of Hawking radiation associated with the formation of a black hole, Commun.\ Math.\ Phys.\ 127 (1990) 273.
 \bibitem{FNW} S.~A.~Fulling, F.~J.~Narcowich, R.~M.~Wald, Singularity structure of the two-point function in quantum field theory in curved spacetime, II, Ann.\ Phys.\ 136 (1981) 243.
 \bibitem{GK} D.~Gajic, L.~Kehrberger, Linear and nonlinear late-time tails on dynamical black hole spacetimes via time integrals, arXiv:2511.23242.
+\bibitem{GHW} C.~G\'erard, D.~H\"afner, M.~Wrochna, The Unruh state for massless fermions on Kerr spacetime and its Hadamard property, Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ 56 (2023) 127, arXiv:2008.10995.
 \bibitem{SAF} S.~Gholizadeh Siahmazgi, P.~R.~Anderson, A.~Fabbri, Late-time behavior of scalar field modes for a collapsing null shell spacetime and for the Unruh state in Schwarzschild spacetime, Phys.\ Rev.\ D 112 (2025) 045013, arXiv:2502.12910.
+\bibitem{SACF} S.~Gholizadeh Siahmazgi, P.~R.~Anderson, R.~D.~Clark, A.~Fabbri, Stress-energy tensor for a quantized scalar field in a four-dimensional black hole that forms from the collapse of a null shell, arXiv:2111.14764.
+\bibitem{SAF2} S.~Gholizadeh Siahmazgi, A.~Zengino\u{g}lu, P.~R.~Anderson, A.~Fabbri, Relaxation of quantum observables in a 4D black hole that forms from collapse of a null shell, arXiv:2611.15746.
 \bibitem{GMS} S.~E.~Gralla, M.~Mizuno, S.~Salamat, Universality of the Unruh state, arXiv:2612.17146.
+\bibitem{GHV} J.~N.~Guenther, C.~Hoelbling, L.~Varnhorst, Real time dynamics of a semiclassical gravitational collapse of a scalar quantum field, PoS LATTICE2021 (2022) 156, arXiv:2111.15562; J.~N.~Guenther, C.~Hoelbling, S.~Mutzel, L.~Varnhorst, Entropy, area, and the choice of regulator during gravitational collapse, arXiv:2609.20663.
+\bibitem{Hae} D.~H\"afner, Creation of fermions by rotating charged black-holes, arXiv:math/0612501.
 \bibitem{HI} P.~H\'aj\'i\v cek, W.~Israel, What, no black hole evaporation?, Phys.\ Lett.\ A 80 (1980) 9.
 \bibitem{Ha} S.~W.~Hawking, Particle creation by black holes, Commun.\ Math.\ Phys.\ 43 (1975) 199.
 \bibitem{His} W.~A.~Hiscock, Models of evaporating black holes, Phys.\ Rev.\ D 23 (1981) 2813; II. Effects of the outgoing created radiation, ibid.\ 2823.
 \bibitem{HW} S.~Hollands, R.~M.~Wald, Local Wick polynomials and time ordered products of quantum fields in curved spacetime, Commun.\ Math.\ Phys.\ 223 (2001) 289, arXiv:gr-qc/0103074.
 \bibitem{Hu} C.-G.~Huang, Selfconsistent approximate solutions of the semiclassical Einstein equations for a Schwarzschild black hole with its Hawking evaporation, Phys.\ Rev.\ D 62 (2000) 024029.
+\bibitem{JV} D.~W.~Janssen, R.~Verch, Hadamard states on spherically symmetric characteristic surfaces, the semi-classical Einstein equations and the Hawking effect, Class.\ Quantum Grav.\ 40 (2023) 045002, arXiv:2209.00577.
+\bibitem{Keh} L.~Kehrberger, The case against smooth null infinity I: heuristics and counter-examples, Ann.\ Henri Poincar\'e 23 (2022) 829, arXiv:2105.08079.
+\bibitem{Ke} J.~Keir, Slowly decaying waves on spherically symmetric spacetimes and ultracompact neutron stars, Class.\ Quantum Grav.\ 33 (2016) 135009, arXiv:1404.7036.
+\bibitem{KM} E.-A.~Kontou, P.~Meda, Semiclassical homogeneous gravitational collapse of a conformally coupled field: an initial value problem approach, arXiv:2612.37425.
 \bibitem{LT} D.~A.~Lowe, L.~Thorlacius, Breakdown of semiclassical gravity in four-dimensional black hole evaporation, JHEP 07 (2026) 226, arXiv:2605.00780.
 \bibitem{LT2} D.~A.~Lowe, L.~Thorlacius, Back-reaction and the endpoint of black hole evaporation in four dimensions, arXiv:2612.39598.
 \bibitem{LO} J.~Luk, S.-J.~Oh, Late time tail of waves on dynamic asymptotically flat spacetimes of odd space dimensions, arXiv:2404.02220.
 \bibitem{Mas} S.~Massar, The semi-classical back reaction to black hole evaporation, Phys.\ Rev.\ D 52 (1995) 5857, arXiv:gr-qc/9411039.
 \bibitem{Mat} J.~Matyjasek, $\langle T_{\mu}^{\nu}\rangle_{\rm ren}$ of the quantized fields in the Unruh state in the Schwarzschild spacetime, Phys.\ Rev.\ D 59 (1999) 044002, arXiv:gr-qc/9808019.
 \bibitem{MPRZ} P.~Meda, N.~Pinamonti, S.~Roncallo, N.~Zangh\`i, Evaporation of four-dimensional dynamical black holes sourced by the quantum trace anomaly, Class.\ Quantum Grav.\ 38 (2021) 195022; Erratum ibid.\ 39 (2022) 059501, arXiv:2103.02057.
+\bibitem{MR} P.~P.~Melella, I.~A.~Reyes, Self-consistent solution to the semiclassical Einstein equations of a star, arXiv:2501.09784.
+\bibitem{MST} J.~Metcalfe, J.~Sterbenz, D.~Tataru, Local energy decay for scalar fields on time dependent non-trapping backgrounds, arXiv:1703.08064.
 \bibitem{Mo} V.~Moretti, Comments on the stress-energy tensor operator in curved spacetime, Commun.\ Math.\ Phys.\ 232 (2003) 189, arXiv:gr-qc/0109048.
 \bibitem{Mos} G.~Moschidis, The $r^p$-weighted energy method of Dafermos and Rodnianski in general asymptotically flat spacetimes and applications, arXiv:1509.08489.
 \bibitem{MV} E.~Mottola, R.~Vaulin, Macroscopic effects of the quantum trace anomaly, Phys.\ Rev.\ D 74 (2006) 064004, arXiv:gr-qc/0604051.
+\bibitem{OZ} A.~Ori, N.~Zilberman, Computation of the semiclassical outflux emerging from a collapsing spherical null shell, Phys.\ Rev.\ Lett.\ 135 (2025) 021401, arXiv:2503.00622.
 \bibitem{Pa} D.~N.~Page, Thermal stress tensors in static Einstein spaces, Phys.\ Rev.\ D 25 (1982) 1499.
 \bibitem{Ra} M.~J.~Radzikowski, Micro-local approach to the Hadamard condition in quantum field theory on curved space-time, Commun.\ Math.\ Phys.\ 179 (1996) 529.
+\bibitem{Ril} T.~E.~Riley et al., A NICER view of the massive pulsar PSR J0740+6620 informed by radio timing and XMM-Newton spectroscopy, Astrophys.\ J.\ Lett.\ 918 (2021) L27, arXiv:2105.06980.
 \bibitem{Sch} V.~Schlue, Decay of linear waves on higher dimensional Schwarzschild black holes, Anal.\ PDE 6 (2013) 515, arXiv:1012.5963.
+\bibitem{Tol} R.~C.~Tolman, Static solutions of Einstein's field equations for spheres of fluid, Phys.\ Rev.\ 55 (1939) 364.
 \bibitem{Un} W.~G.~Unruh, Notes on black-hole evaporation, Phys.\ Rev.\ D 14 (1976) 870.
 \bibitem{Wi} M.~Wilson, Power-law approach of the stress-energy tensor to the Unruh state after gravitational collapse, arXiv:2604.26840.
+\bibitem{XAT} K.~Xenos, C.~Anastopoulos, A.~F.~Terzis, Beyond the Unruh vacuum: multi-time correlations in black hole collapse and evaporation, arXiv:2606.13383.
 \bibitem{Yo83} J.~W.~York, Dynamical origin of black-hole radiance, Phys.\ Rev.\ D 28 (1983) 2929.
 \bibitem{Yo85} J.~W.~York, Black hole in thermal equilibrium with a scalar field: the back-reaction, Phys.\ Rev.\ D 31 (1985) 775.
 \end{thebibliography}

@@ -1,4 +1,4 @@
-# Waves of one angular momentum l on the slices of the paper "Slow evaporation of a black hole in asymptotically flat space", up to infinity.
+# Waves of one angular momentum l on the slices of the paper "Slow evaporation of a black hole after a prescribed spherical collapse", up to infinity.
 # Floating point, no error bounds: a test of the statements, not a proof. Needs numpy only. Less than two minutes.
 #   psi = rho phi, x = 1/rho from 0 (infinity) to a little inside the hole;  Pi = eh psi_s + xi psi_x;  Pi_s = d_x(-xi psi_s + x^2 f psi_x) - (l(l+1) + V) psi
 #   The grid is finer near x = 0, because at the time t the wave has a layer of width 1/t there. Largest speed in x: 1/8 there, so the time step is below 16 grid steps.

@@ -24,9 +24,15 @@ jobs:
       - name: Exact identities, with controls (computer algebra)
         run: |
           ./run_and_check.sh python3 identities.py
+      - name: Matter model of the example, with a control (exact rational arithmetic)
+        run: |
+          ./run_and_check.sh python3 model_exact.py
       - name: Luminosity and the static part far from the hole, with controls (floating point)
         run: |
           ./run_and_check.sh python3 flux.py
       - name: Decay of waves and response to a change of the mass, with controls (floating point)
         run: |
           ./run_and_check.sh python3 waves.py
+      - name: Numbers for models of stars, with controls (floating point)
+        run: |
+          ./run_and_check.sh python3 stars.py

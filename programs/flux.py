@@ -1,4 +1,4 @@
-# Hawking's number lambda_H of the paper "Slow evaporation of a black hole in asymptotically flat space" for one free massless scalar field
+# Hawking's number lambda_H of the paper "Slow evaporation of a black hole after a prescribed spherical collapse" for one free massless scalar field
 # with minimal coupling, and the coefficient c of the formal expansion T(D,D) = c/rho^4 of the stationary tensor far from the hole.
 # Floating point, no error bounds; the accuracy is estimated by a second step size, a second frequency grid and a second end radius.
 # The proofs in the paper do not use these numbers. Needs numpy only. Less than one minute.
